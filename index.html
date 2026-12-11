@@ -1,1592 +1,927 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SunSetStudio — Cubeast 공식 안내</title>
-  <meta name="description" content="인디 게임 스튜디오 SunSetStudio 공식 페이지 및 신작 Cubeast(나만의 큐비스트 1마리 · 공방 v2 · 6면 코어 큐브 로그라이크 덱빌딩) 출시 예정 안내." />
-  <meta name="theme-color" content="#FBF4E4" />
+  <title>SunSetStudio — Official Indie Game Studio Portfolio</title>
+  <meta name="description" content="인디 게임 스튜디오 SunSetStudio 공식 웹사이트. 모바일 무료 출시 예정작 Dead Beats: Salt Cove 1964, 불빛 마을(LightTown) 및 PC/Steam 개발작 Cubeast를 만나보세요." />
+  <meta name="theme-color" content="#0B0A0F" />
   <link rel="canonical" href="https://kdynovel1030-cmd.github.io/sunsetstudio/" />
 
-  <!-- Google Search Console 소유권 확인 메타 태그 삽입 자리 -->
-  <!-- Google Search Console에서 발급받은 확인 코드로 아래 content 값을 교체하세요 -->
+  <!-- Google Search Console 소유권 확인 메타 태그 -->
   <meta name="google-site-verification" content="xmPtYhfEyf_1XuJZN8rEArmxlPrlhS1E84f7t_P9B2M" />
 
   <!-- Open Graph / SNS 공유 메타 -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SunSetStudio" />
-  <meta property="og:title" content="SunSetStudio — Cubeast | 6면 코어 큐브 로그라이크 덱빌딩" />
-  <meta property="og:description" content="나만의 큐비스트 1마리, 공방 v2, 6면 코어 큐브 로그라이크 덱빌딩. Steam 및 텀블벅 출시 예정." />
+  <meta property="og:title" content="SunSetStudio — Official Indie Game Studio" />
+  <meta property="og:description" content="Dead Beats: Salt Cove 1964 · 불빛 마을(LightTown) 곧 모바일 무료 출시, Cubeast PC/Steam 개발 중." />
   <meta property="og:url" content="https://kdynovel1030-cmd.github.io/sunsetstudio/" />
   <meta property="og:image" content="https://kdynovel1030-cmd.github.io/sunsetstudio/images/04b_battle_pokemon_cam.png" />
 
-  <!-- 인라인 SVG 파비콘 (크림 & 청록 큐브) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FBF4E4'/%3E%3Cpolygon points='32,10 52,21 32,32 12,21' fill='%2325B3AD'/%3E%3Cpolygon points='12,21 32,32 32,54 12,43' fill='%231C9994'/%3E%3Cpolygon points='52,21 32,32 32,54 52,43' fill='%23147470'/%3E%3C/svg%3E" />
+  <!-- 인라인 SVG 파비콘 (다크 선셋 엠블럼) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF9F43'/%3E%3Cstop offset='55%25' stop-color='%23FF5E3A'/%3E%3Cstop offset='100%25' stop-color='%23E11D48'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230F0D16'/%3E%3Ccircle cx='32' cy='31' r='16' fill='url(%23g)'/%3E%3Crect x='10' y='36' width='44' height='3.5' rx='1.75' fill='%230F0D16'/%3E%3Crect x='14' y='43' width='36' height='3' rx='1.5' fill='%230F0D16'/%3E%3Crect x='20' y='49' width='24' height='2.5' rx='1.25' fill='%23FF7A45' opacity='0.8'/%3E%3C/svg%3E" />
 
-  <!-- 웹폰트: Pretendard (폴백: 시스템 한글 고딕) -->
+  <!-- 웹폰트: Pretendard Variable + Outfit -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&display=swap" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+            display: ['"Outfit"', '"Pretendard Variable"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0A0F',
+            surface: '#13111C',
+            surfaceAlt: '#191624',
+            sunset: {
+              gold: '#FFB04A',
+              orange: '#FF6B35',
+              crimson: '#E11D48',
+              plum: '#4C1D95',
+            },
+          },
+          boxShadow: {
+            'sunset-glow': '0 0 60px -15px rgba(255, 107, 53, 0.35)',
+            'crimson-glow': '0 0 60px -15px rgba(225, 29, 72, 0.32)',
+            'emerald-glow': '0 0 60px -15px rgba(16, 185, 129, 0.28)',
+            'teal-glow': '0 0 60px -15px rgba(20, 184, 166, 0.30)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 
   <style>
     :root {
-      /* U8 크림 톤 + 청록 테마 팔레트 */
-      --bg-cream: #FBF4E4;
-      --bg-surface: #FFFBF2;
-      --bg-surface-alt: #F3E9D2;
-      --bg-elevated: #FFFFFF;
-
-      --teal: #1C9994;
-      --teal-dark: #147470;
-      --teal-deeper: #0F5956;
-      --teal-soft: rgba(28, 153, 148, 0.12);
-      --teal-soft-strong: rgba(28, 153, 148, 0.20);
-
-      --sunset-warm: #D96B43;
-      --sunset-soft: rgba(217, 107, 67, 0.13);
-
-      --ink: #231F1B;
-      --ink-secondary: #574F45;
-      --ink-muted: #766C60;
-
-      /* U7 원칙: 검은·흰 테두리 대신 바탕색 + 옅은 그림자 */
-      --shadow-sm: 0 4px 16px rgba(48, 39, 24, 0.06);
-      --shadow-md: 0 10px 30px rgba(48, 39, 24, 0.08);
-      --shadow-lg: 0 18px 46px rgba(28, 153, 148, 0.14);
-
-      --radius-sm: 12px;
-      --radius-md: 20px;
-      --radius-lg: 28px;
-      --radius-pill: 999px;
-
-      --container: 1120px;
-      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      color-scheme: dark;
     }
 
     body {
-      margin: 0;
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background-color: var(--bg-cream);
-      color: var(--ink);
-      line-height: 1.65;
+      background-color: #0B0A0F;
+      color: #F5F2EC;
       word-break: keep-all;
-      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    /* 은은한 배경 그리드 & 선셋 대기 광원 */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
     }
 
-    button {
-      font: inherit;
-      cursor: pointer;
+    .sunset-text-gradient {
+      background: linear-gradient(125deg, #FFD166 0%, #FF7A45 48%, #FB3B6B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .container {
-      width: 100%;
-      max-width: var(--container);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* 헤더 & 내비게이션 */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(251, 244, 228, 0.88);
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 1px 0 rgba(35, 31, 27, 0.06);
     }
 
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-      gap: 16px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 1.125rem;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-sm);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--teal-dark);
-      background: var(--teal-soft);
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      letter-spacing: 0.04em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-links a {
-      padding: 8px 15px;
-      border-radius: var(--radius-pill);
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      transition: background var(--transition), color var(--transition);
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      background: var(--teal-soft);
-      color: var(--teal-dark);
-      outline: none;
-    }
-
-    .nav-cta {
-      background: var(--teal) !important;
-      color: #FFFFFF !important;
-      box-shadow: 0 6px 16px rgba(28, 153, 148, 0.24);
-    }
-
-    .nav-cta:hover,
-    .nav-cta:focus-visible {
-      background: var(--teal-dark) !important;
-      color: #FFFFFF !important;
-      transform: translateY(-1px);
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border: none;
-      border-radius: 12px;
-      background: var(--bg-surface);
-      color: var(--ink);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* 공통 섹션 스타일 */
-    section {
-      padding: 88px 0;
-    }
-
-    .section-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      background: var(--teal-soft);
-      color: var(--teal-dark);
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      margin-bottom: 16px;
-    }
-
-    .section-eyebrow.warm {
-      background: var(--sunset-soft);
-      color: #A94724;
-    }
-
-    .section-title {
-      margin: 0 0 14px;
-      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
-      color: var(--ink);
-    }
-
-    .section-desc {
-      margin: 0;
-      max-width: 660px;
-      font-size: 1.05rem;
-      color: var(--ink-secondary);
-    }
-
-    .section-head {
-      margin-bottom: 44px;
-    }
-
-    .section-head.center {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* 버튼 */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px 26px;
-      border-radius: var(--radius-pill);
-      border: none;
-      font-size: 0.98rem;
-      font-weight: 700;
-      transition: transform var(--transition), background var(--transition), box-shadow var(--transition), color var(--transition);
-    }
-
-    .btn-primary {
-      background: var(--teal);
-      color: #FFFFFF;
-      box-shadow: 0 10px 24px rgba(28, 153, 148, 0.28);
-    }
-
-    .btn-primary:hover,
-    .btn-primary:focus-visible {
-      background: var(--teal-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(28, 153, 148, 0.34);
-      outline: none;
-    }
-
-    .btn-secondary {
-      background: var(--bg-surface);
-      color: var(--ink);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-secondary:hover,
-    .btn-secondary:focus-visible {
-      background: var(--bg-elevated);
-      color: var(--teal-dark);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      outline: none;
-    }
-
-    /* 히어로 섹션 */
-    .hero {
-      padding: 64px 0 88px;
+    .phone-frame {
       position: relative;
+      border-radius: 30px;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
-      gap: 40px;
-      align-items: center;
-    }
-
-    .hero-badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .hero-title {
-      margin: 0 0 18px;
-      font-size: clamp(2.2rem, 4.6vw, 3.45rem);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.16;
-      color: var(--ink);
-    }
-
-    .hero-title .accent {
-      color: var(--teal);
-    }
-
-    .hero-lead {
-      margin: 0 0 28px;
-      font-size: 1.1rem;
-      color: var(--ink-secondary);
-      max-width: 560px;
-    }
-
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 32px;
-    }
-
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-sm);
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .hero-pill .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--teal);
-      flex-shrink: 0;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* Cubeast 시안 미리보기 카드 */
-    .preview-showcase {
-      background: var(--bg-surface);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-md);
-      position: relative;
+    .phone-frame-inner {
+      border-radius: 22px;
       overflow: hidden;
+      background: #07060A;
+      aspect-ratio: 9 / 16;
     }
 
-    .preview-showcase::before {
-      content: "";
-      position: absolute;
-      inset: -35% -15% auto auto;
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(28, 153, 148, 0.12) 0%, rgba(28, 153, 148, 0) 70%);
+    .desktop-frame {
+      position: relative;
+      border-radius: 22px;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .desktop-frame-inner {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #07060A;
+      aspect-ratio: 16 / 9;
+    }
+
+    /* 스크롤 등장 애니메이션 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* 라이트박스 트랜지션 */
+    .lightbox-backdrop {
+      opacity: 0;
       pointer-events: none;
+      transition: opacity 0.22s ease;
     }
 
-    .showcase-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      position: relative;
-      z-index: 1;
+    .lightbox-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    .showcase-label {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--teal-dark);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+    /* 썸네일 활성 링 */
+    .thumb-btn[aria-selected="true"] {
+      border-color: rgba(255, 138, 76, 0.9);
+      box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.32);
     }
 
-    .showcase-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-      background: var(--bg-cream);
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
+    .thumb-btn-emerald[aria-selected="true"] {
+      border-color: rgba(52, 211, 153, 0.9);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.32);
     }
 
-    .preview-stage {
-      position: relative;
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: none;
-      border-radius: 16px;
-      overflow: hidden;
-      background: var(--bg-cream);
-      box-shadow: var(--shadow-sm);
-      aspect-ratio: 16 / 9;
-      margin-bottom: 12px;
-    }
-
-    .preview-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .preview-stage:hover img,
-    .preview-stage:focus-visible img {
-      transform: scale(1.025);
-    }
-
-    .preview-stage:focus-visible {
-      outline: 3px solid var(--teal);
-      outline-offset: 2px;
-    }
-
-    .preview-zoom-hint {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 11px;
-      border-radius: var(--radius-pill);
-      background: rgba(35, 31, 27, 0.74);
-      color: #FFFFFF;
-      font-size: 0.76rem;
-      font-weight: 700;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-
-    .preview-thumbs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .preview-thumb-btn {
-      padding: 6px;
-      border: none;
-      border-radius: 14px;
-      background: var(--bg-cream);
-      color: var(--ink-secondary);
-      text-align: left;
-      transition: background var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
-    }
-
-    .preview-thumb-btn:hover,
-    .preview-thumb-btn:focus-visible {
-      background: var(--teal-soft);
-      color: var(--teal-dark);
-      transform: translateY(-1px);
-      outline: none;
-    }
-
-    /* U8: 고른 것 = 청록 + 흰 글씨 */
-    .preview-thumb-btn.active {
-      background: var(--teal);
-      color: #FFFFFF;
-      box-shadow: 0 8px 18px rgba(28, 153, 148, 0.26);
-    }
-
-    .preview-thumb-img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 9px;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .preview-thumb-label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .preview-caption {
-      background: var(--bg-cream);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .preview-caption-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--teal-deeper);
-      margin-bottom: 3px;
-    }
-
-    .preview-caption-text {
-      font-size: 0.87rem;
-      color: var(--ink-secondary);
-      margin: 0;
-      line-height: 1.5;
-    }
-
-    /* 시안 갤러리 패널 (Cubeast 섹션 내부) */
-    .gallery-panel {
-      background: var(--bg-surface);
-      border-radius: var(--radius-md);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 32px;
-      scroll-margin-top: 92px;
-    }
-
-    .gallery-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .gallery-header h3 {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 800;
-    }
-
-    .gallery-header span {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--teal-dark);
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .gallery-card {
-      background: var(--bg-cream);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      transition: transform var(--transition), box-shadow var(--transition);
-    }
-
-    .gallery-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .gallery-img-btn {
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: none;
-      background: transparent;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      position: relative;
-    }
-
-    .gallery-img-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .gallery-card:hover .gallery-img-btn img {
-      transform: scale(1.03);
-    }
-
-    .gallery-card-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .gallery-badge {
-      align-self: flex-start;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--teal-dark);
-      background: var(--teal-soft);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-    }
-
-    .gallery-card-body h4 {
-      margin: 2px 0 0;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-    }
-
-    .gallery-card-body p {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--ink-secondary);
-      line-height: 1.5;
-    }
-
-    /* 라이트박스 모달 */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: rgba(24, 21, 18, 0.84);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-dialog {
-      width: 100%;
-      max-width: 1040px;
-      background: var(--bg-surface);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-
-    .lightbox-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .lightbox-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .lightbox-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .lightbox-btn {
-      padding: 7px 13px;
-      border: none;
-      border-radius: var(--radius-pill);
-      background: var(--bg-cream);
-      color: var(--ink);
-      font-size: 0.84rem;
-      font-weight: 700;
-      transition: background var(--transition), color var(--transition);
-    }
-
-    .lightbox-btn:hover,
-    .lightbox-btn:focus-visible {
-      background: var(--teal);
-      color: #FFFFFF;
-      outline: none;
-    }
-
-    .lightbox-frame {
-      border-radius: 14px;
-      overflow: hidden;
-      background: #1C1917;
-      aspect-ratio: 16 / 9;
-    }
-
-    .lightbox-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .lightbox-desc {
-      margin: 12px 2px 2px;
-      font-size: 0.9rem;
-      color: var(--ink-secondary);
-    }
-
-    /* 스튜디오 소개 섹션 */
-    .studio-section {
-      background: var(--bg-surface);
-      box-shadow: inset 0 1px 0 rgba(35, 31, 27, 0.04), inset 0 -1px 0 rgba(35, 31, 27, 0.04);
-    }
-
-    .studio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .studio-card {
-      background: var(--bg-cream);
-      border-radius: var(--radius-md);
-      padding: 28px 24px;
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition), box-shadow var(--transition);
-    }
-
-    .studio-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--teal-soft);
-      color: var(--teal-dark);
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-    }
-
-    .studio-card h3 {
-      margin: 0 0 10px;
-      font-size: 1.14rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .studio-card p {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--ink-secondary);
-    }
-
-    /* Cubeast 핵심 특징 섹션 */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-      margin-bottom: 32px;
-    }
-
-    .feature-card {
-      background: var(--bg-surface);
-      border-radius: var(--radius-md);
-      padding: 30px 26px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      transition: transform var(--transition), box-shadow var(--transition);
-      position: relative;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .feature-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--teal);
-      color: #FFFFFF;
-      font-size: 0.86rem;
-      font-weight: 800;
-      margin-bottom: 18px;
-    }
-
-    .feature-card h3 {
-      margin: 0 0 10px;
-      font-size: 1.24rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .feature-subtitle {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--teal-dark);
-      margin: 0 0 12px;
-    }
-
-    .feature-card p {
-      margin: 0 0 18px;
-      font-size: 0.95rem;
-      color: var(--ink-secondary);
-      flex: 1;
-    }
-
-    .feature-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-cream);
-      color: var(--ink-secondary);
-    }
-
-    /* 플레이 루프 바 */
-    .loop-panel {
-      background: var(--bg-surface);
-      border-radius: var(--radius-md);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .loop-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .loop-header h3 {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
-
-    .loop-header span {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--teal-dark);
-    }
-
-    .loop-steps {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .loop-step {
-      background: var(--bg-cream);
-      border-radius: 16px;
-      padding: 18px 16px;
-      text-align: center;
-    }
-
-    .loop-step-badge {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--teal-dark);
-      background: var(--teal-soft);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 8px;
-    }
-
-    .loop-step strong {
-      display: block;
-      font-size: 0.96rem;
-      margin-bottom: 4px;
-      color: var(--ink);
-    }
-
-    .loop-step small {
-      display: block;
-      font-size: 0.83rem;
-      color: var(--ink-secondary);
-      line-height: 1.45;
-    }
-
-    /* 스팀 / 텀블벅 출시 예정 섹션 */
-    .release-section {
-      background: var(--bg-surface);
-      box-shadow: inset 0 1px 0 rgba(35, 31, 27, 0.04), inset 0 -1px 0 rgba(35, 31, 27, 0.04);
-    }
-
-    .release-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .release-card {
-      background: var(--bg-cream);
-      border-radius: var(--radius-lg);
-      padding: 34px 30px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-      transition: transform var(--transition), box-shadow var(--transition);
-    }
-
-    .release-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .release-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .platform-name {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.32rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .status-pill {
-      padding: 6px 13px;
-      border-radius: var(--radius-pill);
-      font-size: 0.8rem;
-      font-weight: 800;
-      background: var(--teal);
-      color: #FFFFFF;
-      white-space: nowrap;
-    }
-
-    .status-pill.warm {
-      background: var(--sunset-warm);
-      color: #FFFFFF;
-    }
-
-    .release-card p {
-      margin: 0 0 16px;
-      font-size: 0.96rem;
-      color: var(--ink-secondary);
-    }
-
-    .release-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 8px;
-    }
-
-    .release-list li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .release-list li::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--teal);
-      flex-shrink: 0;
-    }
-
-    .release-card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(35, 31, 27, 0.08);
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    /* 연락처 섹션 */
-    .contact-box {
-      background: var(--bg-surface);
-      border-radius: var(--radius-lg);
-      padding: 44px 40px;
-      box-shadow: var(--shadow-md);
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 36px;
-      align-items: center;
-    }
-
-    .contact-cards {
-      display: grid;
-      gap: 14px;
-    }
-
-    .contact-item {
-      background: var(--bg-cream);
-      border-radius: 18px;
-      padding: 20px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .contact-item-info small {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--teal-dark);
-      margin-bottom: 4px;
-    }
-
-    .contact-item-info strong {
-      display: block;
-      font-size: 1rem;
-      color: var(--ink);
-      word-break: break-all;
-    }
-
-    .mini-btn {
-      padding: 9px 15px;
-      border: none;
-      border-radius: var(--radius-pill);
-      background: var(--teal);
-      color: #FFFFFF;
-      font-size: 0.84rem;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: background var(--transition), transform var(--transition);
-    }
-
-    .mini-btn:hover,
-    .mini-btn:focus-visible {
-      background: var(--teal-dark);
-      transform: translateY(-1px);
-      outline: none;
-    }
-
-    .copy-feedback {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--teal-dark);
-      min-height: 20px;
-      margin-top: 8px;
-    }
-
-    /* 푸터 */
-    .site-footer {
-      padding: 36px 0 48px;
-      color: var(--ink-muted);
-      font-size: 0.88rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(35, 31, 27, 0.08);
-    }
-
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-weight: 600;
-    }
-
-    .footer-links a:hover {
-      color: var(--teal-dark);
-    }
-
-    /* 반응형 브레이크포인트 */
-    @media (max-width: 960px) {
-      .hero-grid,
-      .contact-box {
-        grid-template-columns: 1fr;
-      }
-
-      .studio-grid,
-      .features-grid,
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .loop-steps {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .release-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      section {
-        padding: 64px 0;
-      }
-
-      .hero {
-        padding: 40px 0 64px;
-      }
-
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
-        background: var(--bg-cream);
-        padding: 16px 24px 22px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-        box-shadow: var(--shadow-md);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-links a {
-        text-align: center;
-        padding: 12px 16px;
-      }
-
-      .contact-box {
-        padding: 28px 22px;
-      }
-
-      .contact-item {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .loop-steps {
-        grid-template-columns: 1fr;
-      }
+    .thumb-btn-teal[aria-selected="true"] {
+      border-color: rgba(45, 212, 191, 0.9);
+      box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.32);
     }
   </style>
 </head>
-<body>
-  <!-- 상단 내비게이션 -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="SunSetStudio 홈으로 이동">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-            <polygon points="32,8 54,20 32,32 10,20" fill="#25B3AD" />
-            <polygon points="10,20 32,32 32,56 10,44" fill="#1C9994" />
-            <polygon points="54,20 32,32 32,56 54,44" fill="#147470" />
+<body class="font-sans antialiased selection:bg-orange-500/30 selection:text-orange-100">
+  <!-- 배경 선셋 앰비언트 글로우 -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-grid-pattern opacity-70"></div>
+    <div class="absolute -top-40 left-1/2 h-[540px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-b from-orange-500/20 via-rose-600/12 to-transparent blur-3xl"></div>
+    <div class="absolute top-[38%] -left-44 h-[460px] w-[460px] rounded-full bg-rose-600/10 blur-3xl"></div>
+    <div class="absolute top-[64%] -right-44 h-[520px] w-[520px] rounded-full bg-emerald-500/8 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 h-[420px] w-[620px] rounded-full bg-teal-500/8 blur-3xl"></div>
+  </div>
+
+  <!-- 상단 네비게이션 -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:h-[72px] sm:px-6">
+      <a href="#top" class="group flex items-center gap-3 focus:outline-none" aria-label="SunSetStudio Home">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-orange-400/30 bg-gradient-to-br from-orange-500/20 via-rose-500/15 to-obsidian shadow-lg shadow-orange-950/40 transition-transform duration-300 group-hover:scale-105">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandSun" x1="12" y1="10" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFD166" />
+                <stop offset="55%" stop-color="#FF6B35" />
+                <stop offset="100%" stop-color="#E11D48" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="30" r="18" fill="url(#brandSun)" />
+            <rect x="8" y="36" width="48" height="4" rx="2" fill="#0B0A0F" />
+            <rect x="13" y="43.5" width="38" height="3.5" rx="1.75" fill="#0B0A0F" />
+            <rect x="20" y="50.5" width="24" height="3" rx="1.5" fill="#FF7A45" opacity="0.85" />
           </svg>
         </span>
-        <span>SunSetStudio</span>
-        <span class="brand-sub">SSSD</span>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-extrabold tracking-tight text-white">SunSetStudio</span>
+          <span class="hidden rounded-full border border-orange-400/25 bg-orange-500/10 px-2 py-0.5 font-display text-[11px] font-bold tracking-wider text-orange-300 sm:inline-block">SSSD</span>
+        </div>
       </a>
 
-      <button class="mobile-menu-btn" type="button" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primaryNav">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="4" y1="7" x2="20" y2="7" />
-          <line x1="4" y1="12" x2="20" y2="12" />
-          <line x1="4" y1="17" x2="20" y2="17" />
-        </svg>
-      </button>
-
-      <nav class="nav-links" id="primaryNav" aria-label="주요 메뉴">
-        <a href="#studio">스튜디오 소개</a>
-        <a href="#cubeast">Cubeast</a>
-        <a href="#gallery">시안 갤러리</a>
-        <a href="#release">출시 예정</a>
-        <a href="#contact" class="nav-cta">연락처</a>
+      <!-- 데스크톱 메뉴 -->
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary Navigation">
+        <a href="#games" data-i18n="nav.games" class="rounded-full px-3.5 py-2 text-sm font-semibold text-zinc-300 transition hover:bg-white/5 hover:text-white">타이틀</a>
+        <a href="#deadbeats" class="rounded-full px-3.5 py-2 text-sm font-semibold text-zinc-300 transition hover:bg-white/5 hover:text-rose-300">Dead Beats</a>
+        <a href="#lighttown" data-i18n="nav.lighttown" class="rounded-full px-3.5 py-2 text-sm font-semibold text-zinc-300 transition hover:bg-white/5 hover:text-emerald-300">불빛 마을</a>
+        <a href="#cubeast" class="rounded-full px-3.5 py-2 text-sm font-semibold text-zinc-300 transition hover:bg-white/5 hover:text-teal-300">Cubeast</a>
+        <a href="#gallery" data-i18n="nav.gallery" class="rounded-full px-3.5 py-2 text-sm font-semibold text-zinc-300 transition hover:bg-white/5 hover:text-white">갤러리</a>
+        <a href="#studio" data-i18n="nav.studio" class="rounded-full px-3.5 py-2 text-sm font-semibold text-zinc-300 transition hover:bg-white/5 hover:text-white">스튜디오</a>
       </nav>
+
+      <!-- 우측 컨트롤: 한/영 전환 + 문의 버튼 + 모바일 메뉴 -->
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] p-0.5 text-xs font-bold" role="group" aria-label="Language switcher">
+          <button type="button" data-lang-btn="ko" class="lang-btn rounded-full px-2.5 py-1 transition bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow">KO</button>
+          <button type="button" data-lang-btn="en" class="lang-btn rounded-full px-2.5 py-1 transition text-zinc-400 hover:text-white">EN</button>
+        </div>
+
+        <a href="#contact" data-i18n="nav.contact" class="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-orange-500 to-rose-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-orange-950/40 transition hover:brightness-110 sm:inline-flex">
+          문의하기
+        </a>
+
+        <button id="mobileMenuBtn" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-200 transition hover:bg-white/10 md:hidden" aria-label="Toggle Menu" aria-expanded="false">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 드로어 -->
+    <div id="mobileMenu" class="hidden border-t border-white/10 bg-obsidian/95 px-5 py-4 backdrop-blur-xl md:hidden">
+      <div class="flex flex-col gap-1.5">
+        <a href="#games" data-i18n="nav.games" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-white/5">타이틀</a>
+        <a href="#deadbeats" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-white/5">Dead Beats: Salt Cove 1964</a>
+        <a href="#lighttown" data-i18n="nav.lighttownFull" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-white/5">불빛 마을 (LightTown)</a>
+        <a href="#cubeast" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-white/5">Cubeast</a>
+        <a href="#gallery" data-i18n="nav.gallery" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-white/5">갤러리</a>
+        <a href="#studio" data-i18n="nav.studio" class="mobile-nav-link rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-white/5">스튜디오</a>
+        <a href="#contact" data-i18n="nav.contact" class="mobile-nav-link mt-1 rounded-xl bg-gradient-to-r from-orange-500 to-rose-600 px-4 py-2.5 text-center text-sm font-bold text-white">문의하기</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <!-- 히어로 섹션 -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-badge-row">
-            <span class="section-eyebrow">SunSetStudio 공식 프로젝트</span>
-            <span class="section-eyebrow warm">Steam · 텀블벅 출시 예정</span>
+    <section class="relative pb-16 pt-12 sm:pb-24 sm:pt-20">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:gap-10">
+        <!-- 좌측 스튜디오 카피 -->
+        <div class="lg:col-span-6">
+          <div class="mb-6 inline-flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-3.5 py-1.5 text-xs font-bold tracking-wide text-orange-300">
+              <span class="h-2 w-2 animate-pulse rounded-full bg-orange-400"></span>
+              <span data-i18n="hero.badge1">INDIE GAME STUDIO · SUNSETSTUDIO</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-300">
+              <i data-lucide="smartphone" class="h-3.5 w-3.5"></i>
+              <span data-i18n="hero.badge2">모바일 2종 무료 출시 임박</span>
+            </span>
           </div>
 
-          <h1 class="hero-title">
-            여섯 면의 코어 위에 빚는<br />
-            나만의 <span class="accent">Cubeast</span>
+          <h1 class="font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.45rem]">
+            <span data-i18n="hero.titleLine1">해 질 녘, 손끝에 남는</span><br />
+            <span class="sunset-text-gradient" data-i18n="hero.titleLine2">강렬한 한 판의 재미</span>
           </h1>
 
-          <p class="hero-lead">
-            <strong>SunSetStudio</strong>가 선보이는 전략 로그라이크 덱빌딩 <strong>Cubeast</strong>.
-            단 한 마리의 <strong>나만의 큐비스트</strong>를 <strong>공방 v2</strong>에서 정교하게 개조하고,
-            <strong>6면 코어 큐브</strong>를 회전·조합해 매 판 새로운 전술을 완성하세요.
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg" data-i18n="hero.lead">
+            SunSetStudio는 단단한 규칙과 직관적인 타격감, 개성 있는 세계관을 빚는 인디 게임 스튜디오입니다. 곧 모바일 무료로 만날 두 작품과 PC/Steam 차기작을 공식 포트폴리오에서 확인하세요.
           </p>
 
-          <div class="hero-pills" aria-label="Cubeast 핵심 키워드">
-            <span class="hero-pill"><span class="dot"></span>나만의 큐비스트 1마리</span>
-            <span class="hero-pill"><span class="dot"></span>공방 v2 빌드 개조</span>
-            <span class="hero-pill"><span class="dot"></span>6면 코어 큐브 덱빌딩</span>
+          <!-- 핵심 지표/라인업 요약 -->
+          <div class="mt-7 grid grid-cols-3 gap-3 sm:max-w-lg">
+            <div class="glass-card rounded-2xl p-3.5">
+              <div class="font-display text-2xl font-extrabold text-orange-300">3</div>
+              <div class="mt-0.5 text-xs font-semibold text-zinc-400" data-i18n="hero.stat1">오리지널 타이틀</div>
+            </div>
+            <div class="glass-card rounded-2xl p-3.5">
+              <div class="font-display text-2xl font-extrabold text-emerald-300">2</div>
+              <div class="mt-0.5 text-xs font-semibold text-zinc-400" data-i18n="hero.stat2">모바일 무료 출시 예정</div>
+            </div>
+            <div class="glass-card rounded-2xl p-3.5">
+              <div class="font-display text-2xl font-extrabold text-teal-300">PC</div>
+              <div class="mt-0.5 text-xs font-semibold text-zinc-400" data-i18n="hero.stat3">Steam 로그라이크 개발</div>
+            </div>
           </div>
 
-          <div class="hero-actions">
-            <a href="#cubeast" class="btn btn-primary">Cubeast 핵심 특징 보기</a>
-            <a href="#release" class="btn btn-secondary">스팀 · 텀블벅 일정 안내</a>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#games" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 via-orange-500 to-rose-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-950/50 transition hover:-translate-y-0.5 hover:brightness-110">
+              <span data-i18n="hero.ctaPrimary">3개 타이틀 살펴보기</span>
+              <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+            </a>
+            <a href="#gallery" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-bold text-zinc-100 transition hover:-translate-y-0.5 hover:border-orange-400/40 hover:bg-white/[0.08]">
+              <i data-lucide="images" class="h-4 w-4 text-orange-300"></i>
+              <span data-i18n="hero.ctaSecondary">스크린샷 갤러리</span>
+            </a>
           </div>
         </div>
 
-        <!-- Cubeast 개발 시안 미리보기 -->
-        <aside class="preview-showcase" aria-label="Cubeast 개발 시안 미리보기">
-          <div class="showcase-top">
-            <span class="showcase-label">Cubeast Preview</span>
-            <span class="showcase-tag">개발 시안 3종</span>
-          </div>
-
-          <button class="preview-stage" type="button" id="heroPreviewTrigger" aria-label="선택된 시안 크게 보기">
-            <img id="heroPreviewImg" src="images/04b_battle_pokemon_cam.png" alt="Cubeast 3D 전투 화면 시안" />
-            <span class="preview-zoom-hint">클릭해 크게 보기</span>
-          </button>
-
-          <div class="preview-thumbs" role="tablist" aria-label="시안 미리보기 선택">
-            <button class="preview-thumb-btn active" type="button" role="tab" aria-selected="true" data-slide="0">
-              <img class="preview-thumb-img" src="images/04b_battle_pokemon_cam.png" alt="전투 화면 썸네일" />
-              <span class="preview-thumb-label">전투 화면</span>
-            </button>
-            <button class="preview-thumb-btn" type="button" role="tab" aria-selected="false" data-slide="1">
-              <img class="preview-thumb-img" src="images/03d_seamless_fork_3d.png" alt="3D 탐험 갈림길 썸네일" />
-              <span class="preview-thumb-label">3D 탐험</span>
-            </button>
-            <button class="preview-thumb-btn" type="button" role="tab" aria-selected="false" data-slide="2">
-              <img class="preview-thumb-img" src="images/01_forge.png" alt="큐비스트 공방 썸네일" />
-              <span class="preview-thumb-label">큐비스트 공방</span>
-            </button>
-          </div>
-
-          <div class="preview-caption" id="previewCaption" aria-live="polite">
-            <div class="preview-caption-title" id="previewTitle">6면 코어 큐브 &amp; 카드 전술 전투</div>
-            <p class="preview-caption-text" id="previewDesc">3D 전장에서 나만의 큐비스트와 코어 큐브, 카드를 조합해 적의 예고된 공격과 방어에 대응합니다.</p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- SunSetStudio 소개 -->
-    <section id="studio" class="studio-section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">About SunSetStudio</span>
-          <h2 class="section-title">규칙의 깊이와 손맛을 빚는 인디 게임 스튜디오</h2>
-          <p class="section-desc">
-            <strong>SunSetStudio(SSSD)</strong>는 한눈에 읽히는 직관적인 UI와
-            운이 아닌 선택이 결과를 가르는 단단한 전략 게임을 만듭니다.
-            플레이어의 판단 하나하나가 선명한 재미로 돌아오는 경험을 설계합니다.
-          </p>
-        </div>
-
-        <div class="studio-grid">
-          <article class="studio-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                <path d="M2 17l10 5 10-5" />
-                <path d="M2 12l10 5 10-5" />
-              </svg>
-            </div>
-            <h3>선택이 증명되는 전략</h3>
-            <p>
-              숨겨진 확률보다 명확한 규칙과 사전 예고, 그리고 기발한 시너지 설계로
-              생각하는 재미가 살아있는 전략 구조를 추구합니다.
-            </p>
-          </article>
-
-          <article class="studio-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="4" />
-                <path d="M9 12h6" />
-                <path d="M12 9v6" />
-              </svg>
-            </div>
-            <h3>단정하고 읽기 쉬운 화면</h3>
-            <p>
-              복잡한 덱빌딩 정보도 피로하지 않게 읽히도록, 따뜻한 크림 톤과
-              선명한 포인트 컬러를 중심으로 정돈된 UX를 설계합니다.
-            </p>
-          </article>
-
-          <article class="studio-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </svg>
-            </div>
-            <h3>플레이어와 함께 다듬는 개발</h3>
-            <p>
-              플레이테스트와 커뮤니티 피드백을 바탕으로 밸런스와 조작감을 꾸준히 개선하며,
-              스팀과 텀블벅을 통해 정식 출시를 준비하고 있습니다.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cubeast 핵심 특징 -->
-    <section id="cubeast">
-      <div class="container">
-        <div class="section-head center">
-          <span class="section-eyebrow">Featured Game · Cubeast</span>
-          <h2 class="section-title">Cubeast 핵심 특징</h2>
-          <p class="section-desc">
-            단 하나의 파트너 큐비스트, 빌드를 완성하는 공방 v2, 그리고 여섯 면을
-            자유롭게 설계하는 코어 큐브 로그라이크 덱빌딩이 하나로 결합됩니다.
-          </p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-card">
-            <span class="feature-num">01</span>
-            <h3>나만의 큐비스트 1마리</h3>
-            <p class="feature-subtitle">단 하나의 파트너에 집중하는 깊은 성장</p>
-            <p>
-              수많은 카드를 일회성으로 소모하는 대신, 나만의 큐비스트 1마리와 끝까지 함께합니다.
-              전투를 거치며 특성·외형·전술 성향을 다듬어 세상에 하나뿐인 파트너를 완성하세요.
-            </p>
-            <div class="feature-tags">
-              <span class="chip">애착 중심 육성</span>
-              <span class="chip">맞춤형 빌드</span>
-              <span class="chip">고유 특성 조합</span>
-            </div>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-num">02</span>
-            <h3>공방 v2 (Workshop v2)</h3>
-            <p class="feature-subtitle">큐브 파츠를 조합·개조하는 전략 허브</p>
-            <p>
-              한층 정교해진 공방 v2에서 코어 면의 효과를 교체하고, 파츠를 강화하며,
-              불필요한 요소를 덜어낼 수 있습니다. 전장 밖의 정비가 곧 다음 전투의 승부를 가릅니다.
-            </p>
-            <div class="feature-tags">
-              <span class="chip">면 커스터마이징</span>
-              <span class="chip">파츠 강화·조합</span>
-              <span class="chip">전술 리빌딩</span>
-            </div>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-num">03</span>
-            <h3>6면 코어 큐브 로그라이크 덱빌딩</h3>
-            <p class="feature-subtitle">여섯 면의 연결이 만들어내는 입체적 시너지</p>
-            <p>
-              평면 카드 뭉치를 넘어, 6개의 면으로 이루어진 코어 큐브 자체가 곧 당신의 덱입니다.
-              큐브를 회전하고 인접한 면을 맞물려 매 런마다 전혀 다른 연쇄 콤보와 돌파구를 찾으세요.
-            </p>
-            <div class="feature-tags">
-              <span class="chip">6면 입체 덱</span>
-              <span class="chip">회전 연쇄 콤보</span>
-              <span class="chip">로그라이크 리플레이</span>
-            </div>
-          </article>
-        </div>
-
-        <!-- Cubeast 시안 갤러리 -->
-        <div id="gallery" class="gallery-panel" aria-label="Cubeast 개발 시안 갤러리">
-          <div class="gallery-header">
-            <h3>Cubeast 시안 갤러리</h3>
-            <span>이미지를 클릭하면 원본 크기로 볼 수 있습니다</span>
-          </div>
-          <div class="gallery-grid">
-            <article class="gallery-card">
-              <button class="gallery-img-btn" type="button" data-open-lightbox="0" aria-label="전투 화면 시안 크게 보기">
-                <img src="images/04b_battle_pokemon_cam.png" alt="Cubeast 3D 전투 화면 시안" loading="lazy" />
-              </button>
-              <div class="gallery-card-body">
-                <span class="gallery-badge">BATTLE</span>
-                <h4>6면 코어 큐브 &amp; 카드 전투</h4>
-                <p>예고된 적의 행동과 코어 큐브 주사위, 카드를 엮어 매 턴 최적의 돌파구를 설계하는 3D 전투 시안입니다.</p>
+        <!-- 우측 인터랙티브 스포트라이트 덱 -->
+        <div class="lg:col-span-6">
+          <div class="glass-card relative overflow-hidden rounded-3xl p-4 shadow-sunset-glow sm:p-5">
+            <!-- 상단 탭 -->
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Featured Titles">
+                <button type="button" role="tab" aria-selected="true" data-hero-tab="0" class="hero-tab rounded-full px-3.5 py-1.5 text-xs font-bold transition bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow">
+                  Dead Beats
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-hero-tab="1" class="hero-tab rounded-full px-3.5 py-1.5 text-xs font-bold transition bg-white/5 text-zinc-300 hover:bg-white/10 hover:text-white" data-i18n="hero.tabLighttown">
+                  불빛 마을
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-hero-tab="2" class="hero-tab rounded-full px-3.5 py-1.5 text-xs font-bold transition bg-white/5 text-zinc-300 hover:bg-white/10 hover:text-white">
+                  Cubeast
+                </button>
               </div>
-            </article>
+              <span id="heroStatusBadge" class="hidden rounded-full border border-orange-400/30 bg-orange-500/15 px-3 py-1 text-[11px] font-bold text-orange-200 sm:inline-flex">
+                곧 모바일 무료 출시
+              </span>
+            </div>
 
-            <article class="gallery-card">
-              <button class="gallery-img-btn" type="button" data-open-lightbox="1" aria-label="3D 탐험 갈림길 시안 크게 보기">
-                <img src="images/03d_seamless_fork_3d.png" alt="Cubeast 3D 심리스 탐험 갈림길 시안" loading="lazy" />
-              </button>
-              <div class="gallery-card-body">
-                <span class="gallery-badge">EXPLORE</span>
-                <h4>심리스 3D 갈림길 탐험</h4>
-                <p>전장 위에서 바로 이어지는 3D 분기 경로를 따라 다음 전투·이벤트·보스 스테이지를 선택하는 탐험 시안입니다.</p>
+            <!-- 메인 스테이지 -->
+            <button id="heroStageBtn" type="button" class="group relative block w-full overflow-hidden rounded-2xl border border-white/10 bg-[#08070C] focus:outline-none focus:ring-2 focus:ring-orange-400" aria-label="Open full screenshot">
+              <div class="relative flex h-[340px] w-full items-center justify-center overflow-hidden sm:h-[400px]">
+                <!-- 블러 배경 레이어 (세로 스크린샷도 꽉 차고 고급스럽게 연출) -->
+                <img id="heroStageBg" src="images/deadbeats_lobby_card.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl transition-all duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-obsidian/30"></div>
+                <img id="heroStageImg" src="images/deadbeats_lobby_card.jpg" alt="Dead Beats: Salt Cove 1964" class="relative z-10 h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]" />
               </div>
-            </article>
 
-            <article class="gallery-card">
-              <button class="gallery-img-btn" type="button" data-open-lightbox="2" aria-label="큐비스트 공방 시안 크게 보기">
-                <img src="images/01_forge.png" alt="Cubeast 큐비스트 공방 커스터마이징 시안" loading="lazy" />
-              </button>
-              <div class="gallery-card-body">
-                <span class="gallery-badge">FORGE</span>
-                <h4>큐비스트 공방 v2</h4>
-                <p>몸·틀과 크기, 56종 색·표면 패턴, 표정과 자유 부착물을 조합해 나만의 큐비스트 1마리를 완성하는 공방 시안입니다.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- 코어 플레이 루프 -->
-        <div class="loop-panel" aria-label="Cubeast 핵심 플레이 루프">
-          <div class="loop-header">
-            <h3>Cubeast 플레이 흐름</h3>
-            <span>매 판 새로운 6면 시너지 설계</span>
-          </div>
-          <div class="loop-steps">
-            <div class="loop-step">
-              <span class="loop-step-badge">STEP 01</span>
-              <strong>큐비스트 선택</strong>
-              <small>나만의 큐비스트 1마리와 초기 코어 큐브로 여정을 시작합니다.</small>
-            </div>
-            <div class="loop-step">
-              <span class="loop-step-badge">STEP 02</span>
-              <strong>6면 코어 전투</strong>
-              <small>코어 큐브의 면을 굴리고 조합해 적의 패턴을 돌파합니다.</small>
-            </div>
-            <div class="loop-step">
-              <span class="loop-step-badge">STEP 03</span>
-              <strong>공방 v2 개조</strong>
-              <small>획득한 파츠와 강화로 각 면을 교체하고 시너지를 압축합니다.</small>
-            </div>
-            <div class="loop-step">
-              <span class="loop-step-badge">STEP 04</span>
-              <strong>빌드 완성 &amp; 도전</strong>
-              <small>완성된 6면 코어와 큐비스트로 최심부 보스에 도전합니다.</small>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 스팀 / 텀블벅 출시 예정 안내 -->
-    <section id="release" class="release-section">
-      <div class="container">
-        <div class="section-head center">
-          <span class="section-eyebrow warm">Upcoming Release</span>
-          <h2 class="section-title">스팀 · 텀블벅 출시 예정 안내</h2>
-          <p class="section-desc">
-            <strong>Cubeast</strong>는 PC(Steam) 정식 출시와 텀블벅(Tumblbug) 크라우드펀딩을 목표로
-            핵심 시스템과 콘텐츠를 완성해 나가고 있습니다.
-          </p>
-        </div>
-
-        <div class="release-grid">
-          <article class="release-card">
-            <div>
-              <div class="release-card-top">
-                <div class="platform-name">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C9994" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="4" width="20" height="14" rx="3" />
-                    <path d="M8 20h8" />
-                    <path d="M12 18v2" />
-                  </svg>
-                  <span>Steam (PC)</span>
+              <!-- 하단 오버레이 캡션 -->
+              <div class="absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-4 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-4 text-left sm:p-5">
+                <div>
+                  <p id="heroStageSub" class="font-display text-xs font-bold uppercase tracking-wider text-orange-300">Coming Soon · Mobile Free</p>
+                  <h2 id="heroStageTitle" class="mt-0.5 font-display text-lg font-extrabold text-white sm:text-xl">Dead Beats: Salt Cove 1964</h2>
+                  <p id="heroStageDesc" class="mt-1 line-clamp-2 text-xs text-zinc-300 sm:text-sm">1964년 해변 마을에서 박자에 맞춰 배트를 휘두르는 원터치 좀비 리듬 액션</p>
                 </div>
-                <span class="status-pill">출시 예정</span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition group-hover:bg-orange-500 group-hover:border-orange-400">
+                  <i data-lucide="maximize-2" class="h-4 w-4"></i>
+                </span>
               </div>
-              <p>
-                글로벌 PC 플레이어를 위한 Steam 상점 페이지 오픈 및 체험판(데모) 공개를 준비 중입니다.
-                오픈 시 위시리스트 추가와 데모 플레이 링크가 이곳에 즉시 업데이트됩니다.
-              </p>
-              <ul class="release-list">
-                <li>Windows PC 지원 및 컨트롤러/마우스 최적화</li>
-                <li>한국어 · 영어 지원 예정</li>
-                <li>출시 전 체험판(데모) 공개 예정</li>
-              </ul>
-            </div>
-            <div class="release-card-foot">
-              <span>Steam 상점 페이지 준비 중</span>
-              <span>Wishlist Coming Soon</span>
-            </div>
-          </article>
+            </button>
 
-          <article class="release-card">
-            <div>
-              <div class="release-card-top">
-                <div class="platform-name">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D96B43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
-                    <path d="M12 12l8-4.5" />
-                    <path d="M12 12v9" />
-                    <path d="M12 12L4 7.5" />
-                  </svg>
-                  <span>텀블벅 (Tumblbug)</span>
-                </div>
-                <span class="status-pill warm">펀딩 예정</span>
-              </div>
-              <p>
-                후원자 여러분과 함께 Cubeast의 완성도를 한 단계 더 끌어올릴 텀블벅 크라우드펀딩을 준비하고 있습니다.
-                공개 예정 알림 신청 및 리워드 구성이 곧 공개됩니다.
-              </p>
-              <ul class="release-list">
-                <li>후원자 전용 크레딧 및 얼리버드 혜택 기획 중</li>
-                <li>개발 일지 및 공방 v2 · 6면 코어 제작기 공유</li>
-                <li>펀딩 오픈 시 공식 페이지 링크 즉시 연동</li>
-              </ul>
+            <!-- 하단 바로가기 바 -->
+            <div class="mt-3.5 flex items-center justify-between px-1 text-xs text-zinc-400">
+              <span id="heroPlatformText" class="inline-flex items-center gap-1.5 font-semibold text-zinc-300">
+                <i data-lucide="gamepad-2" class="h-3.5 w-3.5 text-orange-300"></i>
+                <span>Android / iOS · 무료 출시 예정</span>
+              </span>
+              <a id="heroAnchorLink" href="#deadbeats" class="inline-flex items-center gap-1 font-bold text-orange-300 transition hover:text-orange-200">
+                <span data-i18n="hero.viewDetail">자세히 보기</span>
+                <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+              </a>
             </div>
-            <div class="release-card-foot">
-              <span>텀블벅 공개 예정 페이지 준비 중</span>
-              <span>Crowdfunding Coming Soon</span>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 연락처 섹션 -->
-    <section id="contact">
-      <div class="container">
-        <div class="contact-box">
+    <!-- 3개 타이틀 포트폴리오 오버뷰 -->
+    <section id="games" class="border-y border-white/10 bg-white/[0.015] py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6">
+        <div class="reveal mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span class="section-eyebrow">Contact</span>
-            <h2 class="section-title">SunSetStudio에 문의하기</h2>
-            <p class="section-desc">
-              퍼블리싱·미디어 협업, 스팀 및 텀블벅 관련 문의, 플레이테스트 피드백 등
-              언제든 아래 공식 연락처로 편하게 메시지를 보내 주세요.
-            </p>
-            <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+            <span class="font-display text-xs font-extrabold uppercase tracking-[0.2em] text-orange-400" data-i18n="overview.eyebrow">PORTFOLIO LINEUP</span>
+            <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="overview.title">SunSetStudio 게임 라인업</h2>
+          </div>
+          <p class="max-w-md text-sm text-zinc-400 sm:text-base" data-i18n="overview.desc">
+            모바일에서 가볍고 강렬하게 즐기는 무료 액션 2종과 PC 전략 로그라이크 1종을 선보입니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- 카드 1: Dead Beats -->
+          <a href="#deadbeats" class="reveal glass-card group relative flex flex-col overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1.5 hover:border-rose-400/40 hover:shadow-crimson-glow">
+            <div class="relative h-56 overflow-hidden bg-[#150A0E]">
+              <img src="images/deadbeats_lobby_card.jpg" alt="Dead Beats: Salt Cove 1964" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+              <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-rose-400/40 bg-rose-950/85 px-3 py-1 text-[11px] font-bold text-rose-200 backdrop-blur-md">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400"></span>
+                <span data-i18n="status.mobileFreeSoon">곧 모바일 무료 출시</span>
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="text-xs font-bold uppercase tracking-wider text-rose-300" data-i18n="db.genreShort">좀비 리듬 액션</div>
+              <h3 class="mt-1 font-display text-xl font-extrabold text-white">Dead Beats: Salt Cove 1964</h3>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-zinc-400" data-i18n="db.cardDesc">
+                1964년 B급 영화 감성의 해변 마을에서 박자에 맞춰 배트를 휘둘러 좀비를 날리고, 낮에는 마을을 재건하는 원터치 리듬 액션.
+              </p>
+              <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-semibold text-zinc-300">
+                <span class="inline-flex items-center gap-1.5"><i data-lucide="smartphone" class="h-3.5 w-3.5 text-rose-400"></i> Mobile · Free</span>
+                <span class="inline-flex items-center gap-1 text-rose-300 transition group-hover:translate-x-1"><span data-i18n="common.explore">살펴보기</span> <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 카드 2: 불빛 마을 -->
+          <a href="#lighttown" class="reveal glass-card group relative flex flex-col overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1.5 hover:border-emerald-400/40 hover:shadow-emerald-glow">
+            <div class="relative h-56 overflow-hidden bg-[#081210]">
+              <img src="images/lighttown_boss.jpg" alt="불빛 마을 LightTown" class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+              <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-950/85 px-3 py-1 text-[11px] font-bold text-emerald-200 backdrop-blur-md">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
+                <span data-i18n="status.mobileFreeSoon">곧 모바일 무료 출시</span>
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-300" data-i18n="lt.genreShort">탑뷰 좀비 서바이벌 아케이드</div>
+              <h3 class="mt-1 font-display text-xl font-extrabold text-white" data-i18n="lt.title">불빛 마을 (LightTown)</h3>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-zinc-400" data-i18n="lt.cardDesc">
+                햇빛이 사라진 어둠의 도시에서 손전등과 화력으로 감염자를 돌파하고, 꺼진 가로등과 인프라를 되살리는 도시 해방 액션.
+              </p>
+              <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-semibold text-zinc-300">
+                <span class="inline-flex items-center gap-1.5"><i data-lucide="smartphone" class="h-3.5 w-3.5 text-emerald-400"></i> Mobile · Free</span>
+                <span class="inline-flex items-center gap-1 text-emerald-300 transition group-hover:translate-x-1"><span data-i18n="common.explore">살펴보기</span> <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 카드 3: Cubeast -->
+          <a href="#cubeast" class="reveal glass-card group relative flex flex-col overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1.5 hover:border-teal-400/40 hover:shadow-teal-glow">
+            <div class="relative h-56 overflow-hidden bg-[#0A1416]">
+              <img src="images/04b_battle_pokemon_cam.png" alt="Cubeast" class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+              <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-teal-400/40 bg-teal-950/85 px-3 py-1 text-[11px] font-bold text-teal-200 backdrop-blur-md">
+                <i data-lucide="monitor" class="h-3 w-3"></i>
+                <span data-i18n="status.pcInDev">PC / Steam 개발 중</span>
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-300" data-i18n="cb.genreShort">6면 코어 로그라이크 덱빌딩</div>
+              <h3 class="mt-1 font-display text-xl font-extrabold text-white">Cubeast</h3>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-zinc-400" data-i18n="cb.cardDesc">
+                단 한 마리의 나만의 큐비스트를 공방에서 빚고, 6면 코어 큐브와 카드를 조합해 매 판 새로운 시너지를 설계하는 전략 덱빌딩.
+              </p>
+              <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-semibold text-zinc-300">
+                <span class="inline-flex items-center gap-1.5"><i data-lucide="monitor" class="h-3.5 w-3.5 text-teal-400"></i> PC · Steam</span>
+                <span class="inline-flex items-center gap-1 text-teal-300 transition group-hover:translate-x-1"><span data-i18n="common.explore">살펴보기</span> <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TITLE 01: DEAD BEATS: SALT COVE 1964 -->
+    <!-- ========================================================= -->
+    <section id="deadbeats" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6">
+        <div class="reveal glass-card relative overflow-hidden rounded-[32px] p-6 sm:p-10 lg:p-12">
+          <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-rose-600/15 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+          <div class="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <!-- 좌측: 상세 정보 -->
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-500/15 px-3.5 py-1 text-xs font-extrabold text-amber-200">
+                  <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-300"></span>
+                  <span data-i18n="db.statusBadge">곧 모바일 무료 출시 · Coming Soon (Mobile Free)</span>
+                </span>
+                <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-zinc-300" data-i18n="db.platformBadge">Android / iOS</span>
+              </div>
+
+              <h2 class="mt-4 font-display text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+                Dead Beats<span class="text-rose-400">:</span> Salt Cove 1964
+              </h2>
+              <p class="mt-2 font-display text-sm font-bold uppercase tracking-wider text-rose-300" data-i18n="db.tagline">
+                박자에 맞춰 휘둘러라! 1964년 B급 호러 영화 속 원터치 좀비 리듬 액션
+              </p>
+
+              <p class="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base" data-i18n="db.story">
+                1964년 여름, 해변 마을 솔트 코브에 진짜 좀비가 나타났습니다. 빚쟁이를 피해 숨어 있던 영화감독 레니는 머리에 16mm 카메라를 묶고 소품 배트를 든 채 밤거리로 나섭니다. 손가락 하나로 리듬에 맞춰 좀비를 시원하게 날려 보내고, 낮에는 생존자들과 반쯤 무너진 마을을 다시 세우세요.
+              </p>
+
+              <!-- 핵심 특징 4개 -->
+              <div class="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+                  <div class="flex items-center gap-2.5 text-sm font-bold text-white">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-500/20 text-rose-300"><i data-lucide="music" class="h-4 w-4"></i></span>
+                    <span data-i18n="db.f1Title">손가락 하나 리듬 액션</span>
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-zinc-400" data-i18n="db.f1Desc">
+                    하늘색 신호엔 탭, 경고 신호엔 막고 받아치기, 방향별 스와이프로 다양한 좀비를 PERFECT 타격감으로 날려 버립니다.
+                  </p>
+                </div>
+
+                <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+                  <div class="flex items-center gap-2.5 text-sm font-bold text-white">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/20 text-amber-300"><i data-lucide="film" class="h-4 w-4"></i></span>
+                    <span data-i18n="db.f2Title">거대 보스전 &amp; 흥행 등급</span>
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-zinc-400" data-i18n="db.f2Desc">
+                    한 밤 한 곡의 절정에서 방파제 위 거대 보스 ‘라이프가드’와 격돌하고, 그 밤의 필름을 S 대박 ~ B 본전으로 평가받습니다.
+                  </p>
+                </div>
+
+                <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+                  <div class="flex items-center gap-2.5 text-sm font-bold text-white">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500/20 text-orange-300"><i data-lucide="hammer" class="h-4 w-4"></i></span>
+                    <span data-i18n="db.f3Title">낮에는 마을 재건 캠프</span>
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-zinc-400" data-i18n="db.f3Desc">
+                    빛나지 않는 생존자를 구출하고 밤에 모은 고철로 해변 마을을 복구해 다음 촬영을 더욱 유리하게 준비하세요.
+                  </p>
+                </div>
+
+                <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+                  <div class="flex items-center gap-2.5 text-sm font-bold text-white">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300"><i data-lucide="shield-check" class="h-4 w-4"></i></span>
+                    <span data-i18n="db.f4Title">정직한 모바일 무료 구성</span>
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-zinc-400" data-i18n="db.f4Desc">
+                    갑자기 뜨는 강제 전면 광고나 확률형 뽑기 없이, 원할 때만 선택하는 보상형 광고와 깔끔한 플레이에 집중했습니다.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 메타 스펙 -->
+              <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-zinc-300">
+                <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5" data-i18n="db.meta1">장르: 좀비 리듬 액션</span>
+                <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5" data-i18n="db.meta2">지원: 한국어 · 영어</span>
+                <span class="rounded-lg border border-amber-400/25 bg-amber-500/10 px-3 py-1.5 text-amber-200" data-i18n="db.meta3">가격: 모바일 무료 (곧 출시)</span>
+              </div>
+            </div>
+
+            <!-- 우측: 세로 모바일 프레임 쇼케이스 + 4 썸네일 -->
+            <div class="flex flex-col items-center lg:col-span-5">
+              <div class="phone-frame w-full max-w-[300px] sm:max-w-[320px]">
+                <button type="button" id="dbMainBtn" class="phone-frame-inner group relative block w-full focus:outline-none focus:ring-2 focus:ring-rose-400" aria-label="Zoom Dead Beats screenshot">
+                  <img id="dbMainImg" src="images/deadbeats_lobby_card.jpg" alt="Dead Beats Lobby Card" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                  <span class="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/75 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">
+                    <i data-lucide="zoom-in" class="h-3.5 w-3.5 text-rose-300"></i>
+                    <span data-i18n="common.zoom">확대</span>
+                  </span>
+                </button>
+              </div>
+              <p id="dbCaption" class="mt-3 text-center text-xs font-semibold text-zinc-300" data-i18n="db.shot0Cap">1964 솔트 코브 로비 카드 · 라이프가드 보스전</p>
+
+              <div class="mt-3 grid w-full max-w-[340px] grid-cols-4 gap-2" role="tablist" aria-label="Dead Beats Screenshots">
+                <button type="button" role="tab" aria-selected="true" data-showcase="db" data-idx="0" class="thumb-btn overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-rose-400/60">
+                  <img src="images/deadbeats_lobby_card.jpg" alt="Lobby Card" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-showcase="db" data-idx="1" class="thumb-btn overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-rose-400/60">
+                  <img src="images/deadbeats_boss.jpg" alt="Boss Battle" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-showcase="db" data-idx="2" class="thumb-btn overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-rose-400/60">
+                  <img src="images/deadbeats_rhythm.jpg" alt="Rhythm Action" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-showcase="db" data-idx="3" class="thumb-btn overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-rose-400/60">
+                  <img src="images/deadbeats_day_town.jpg" alt="Daytime Town" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TITLE 02: 불빛 마을 (LIGHTTOWN) -->
+    <!-- ========================================================= -->
+    <section id="lighttown" class="relative pb-20 sm:pb-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6">
+        <div class="reveal glass-card relative overflow-hidden rounded-[32px] p-6 sm:p-10 lg:p-12">
+          <div class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-emerald-500/12 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl"></div>
+
+          <div class="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <!-- 좌측: 세로 모바일 프레임 쇼케이스 (교차 레이아웃) -->
+            <div class="order-2 flex flex-col items-center lg:order-1 lg:col-span-5">
+              <div class="phone-frame w-full max-w-[300px] sm:max-w-[320px]">
+                <button type="button" id="ltMainBtn" class="phone-frame-inner group relative block w-full focus:outline-none focus:ring-2 focus:ring-emerald-400" aria-label="Zoom LightTown screenshot">
+                  <img id="ltMainImg" src="images/lighttown_boss.jpg" alt="불빛 마을 보스전" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                  <span class="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/75 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">
+                    <i data-lucide="zoom-in" class="h-3.5 w-3.5 text-emerald-300"></i>
+                    <span data-i18n="common.zoom">확대</span>
+                  </span>
+                </button>
+              </div>
+              <p id="ltCaption" class="mt-3 text-center text-xs font-semibold text-zinc-300" data-i18n="lt.shot0Cap">손전등 불빛 아래 보스 ‘용접 거인’과의 야간 결전</p>
+
+              <div class="mt-3 grid w-full max-w-[340px] grid-cols-4 gap-2" role="tablist" aria-label="LightTown Screenshots">
+                <button type="button" role="tab" aria-selected="true" data-showcase="lt" data-idx="0" class="thumb-btn-emerald overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-emerald-400/60">
+                  <img src="images/lighttown_boss.jpg" alt="Boss Fight" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-showcase="lt" data-idx="1" class="thumb-btn-emerald overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-emerald-400/60">
+                  <img src="images/lighttown_horde.jpg" alt="Zombie Horde" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-showcase="lt" data-idx="2" class="thumb-btn-emerald overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-emerald-400/60">
+                  <img src="images/lighttown_generator.jpg" alt="Generator Activation" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-showcase="lt" data-idx="3" class="thumb-btn-emerald overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-emerald-400/60">
+                  <img src="images/lighttown_taser.jpg" alt="Night Street Exploration" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                </button>
+              </div>
+            </div>
+
+            <!-- 우측: 상세 정보 -->
+            <div class="order-1 lg:order-2 lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-1 text-xs font-extrabold text-emerald-200">
+                  <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300"></span>
+                  <span data-i18n="lt.statusBadge">곧 모바일 무료 출시 · Coming Soon (Mobile Free)</span>
+                </span>
+                <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-zinc-300" data-i18n="lt.platformBadge">Android · 모바일</span>
+              </div>
+
+              <h2 class="mt-4 font-display text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+                <span data-i18n="lt.headingMain">불빛 마을</span> <span class="font-bold text-emerald-400">LightTown</span>
+              </h2>
+              <p class="mt-2 font-display text-sm font-bold uppercase tracking-wider text-emerald-300" data-i18n="lt.tagline">
+                해가 사라진 어둠의 도시, 손전등과 불빛으로 되찾는 탑뷰 좀비 서바이벌 아케이드
+              </p>
+
+              <p class="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base" data-i18n="lt.story">
+                거대한 운석이 달에 충돌해 햇빛이 막혀 버린 세상. 끝없는 어둠 속에서 나타난 감염자들은 빛을 두려워합니다. 시청 야간 복구반의 마지막 기사가 되어 손전등 하나에 의지해 밤거리로 출동하고, 발전기와 가로등을 하나씩 켜며 도시 전체에 스스로의 아침을 되찾아 주세요.
+              </p>
+
+              <div class="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+                  <div class="flex items-center gap-2.5 text-sm font-bold text-white">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300"><i data-lucide="flashlight" class="h-4 w-4"></i></span>
+                    <span data-i18n="lt.f1Title">빛이 곧 무기이자 안식처</span>
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-zinc-400" data-i18n="lt.f1Desc">
+                    어둠 속 감염자는 빛 안에서 느려지고 약해집니다. 손전등 배터리와 불 켠 가로등 안전 지대를 활용해 어둠을 돌파하세요.
+                  </p>
+                </div>
+
+                <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+                  <div class="flex items-center gap-2.5 text-sm font-bold text-white">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/20 text-amber-300"><i data-lucide="sun-moon" class="h-4 w-4"></i></span>
+                    <span data-i18n="lt.f2Title">낮의 정비 · 밤의 3분 출동</span>
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-zinc-400" data-i18n="lt.f2Desc">
+                    낮에는 증강 선택·장비 개조·출동 계획으로 전열을 가다듬고, 밤마다 3분간 거리에 나서 몰려드는 감염자 무리를 쓸어냅니다.
+                  </p>
+                </div>
+
+                <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+                  <div class="flex items-center gap-2.5 text-sm font-bold text-white">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/20 text-sky-300"><i data-lucide="crosshair" class="h-4 w-4"></i></span>
+                    <span data-i18n="lt.f3Title">13종 무기 &amp; 11곳 인프라 해방</span>
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-zinc-400" data-i18n="lt.f3Desc">
+                    권총·기관단총·소총부터 화염병·테이저건·탐조등까지. 소방서·병원·경찰서·변전소를 점령하며 도시 해방률을 끌어올립니다.
+                  </p>
+                </div>
+
+                <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+                  <div class="flex items-center gap-2.5 text-sm font-bold text-white">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500/20 text-orange-300"><i data-lucide="zap" class="h-4 w-4"></i></span>
+                    <span data-i18n="lt.f4Title">쾌감 넘치는 관통 성장</span>
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-zinc-400" data-i18n="lt.f4Desc">
+                    인프라와 화력을 강화할수록 한 발로 수십 마리를 꿰뚫는 폭발적인 성장 체감과 짧은 모바일 세션의 손맛을 선사합니다.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-zinc-300">
+                <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5" data-i18n="lt.meta1">장르: 탑뷰 좀비 서바이벌 아케이드</span>
+                <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5" data-i18n="lt.meta2">지원: 한국어 · 영어</span>
+                <span class="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-3 py-1.5 text-emerald-200" data-i18n="lt.meta3">가격: 모바일 무료 (곧 출시)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TITLE 03: CUBEAST -->
+    <!-- ========================================================= -->
+    <section id="cubeast" class="relative pb-20 sm:pb-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6">
+        <div class="reveal glass-card relative overflow-hidden rounded-[32px] p-6 sm:p-10 lg:p-12">
+          <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-teal-500/15 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-orange-500/10 blur-3xl"></div>
+
+          <div class="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <!-- 좌측: 상세 정보 -->
+            <div class="lg:col-span-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-teal-400/35 bg-teal-500/15 px-3.5 py-1 text-xs font-extrabold text-teal-200">
+                  <i data-lucide="monitor" class="h-3.5 w-3.5"></i>
+                  <span data-i18n="cb.statusBadge">PC / Steam 개발 중 · In Development</span>
+                </span>
+              </div>
+
+              <h2 class="mt-4 font-display text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+                Cubeast <span class="text-xl font-bold text-teal-400 sm:text-2xl" data-i18n="cb.subName">큐비스트</span>
+              </h2>
+              <p class="mt-2 font-display text-sm font-bold uppercase tracking-wider text-teal-300" data-i18n="cb.tagline">
+                여섯 면의 코어 위에 빚는 나만의 큐비스트 · 6면 코어 로그라이크 덱빌딩
+              </p>
+
+              <p class="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base" data-i18n="cb.story">
+                수많은 일회성 유닛 대신 단 한 마리의 파트너 ‘큐비스트’를 공방에서 직접 빚어 여정을 떠납니다. 6개의 면으로 이루어진 입체 코어 큐브와 카드를 조합하고, 전장 위 심리스 3D 갈림길을 돌파하며 매 판 전혀 다른 전술 빌드를 완성하세요.
+              </p>
+
+              <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-teal-500/20 text-teal-300"><i data-lucide="box" class="h-3.5 w-3.5"></i></span>
+                  <span><strong class="text-white" data-i18n="cb.b1Head">나만의 큐비스트 1마리:</strong> <span data-i18n="cb.b1Body">몸틀·컬러·표정·자유 부착물까지 직접 제작해 끝까지 함께 성장합니다.</span></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-teal-500/20 text-teal-300"><i data-lucide="wrench" class="h-3.5 w-3.5"></i></span>
+                  <span><strong class="text-white" data-i18n="cb.b2Head">큐비스트 공방 (Workshop):</strong> <span data-i18n="cb.b2Body">6면 코어 파츠를 교체·강화하고 56종 색·표면 패턴으로 개성을 완성합니다.</span></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-teal-500/20 text-teal-300"><i data-lucide="layers" class="h-3.5 w-3.5"></i></span>
+                  <span><strong class="text-white" data-i18n="cb.b3Head">6면 코어 큐브 &amp; 3D 갈림길:</strong> <span data-i18n="cb.b3Body">예고된 적의 패턴을 입체 큐브 덱으로 돌파하고 심리스 3D 분기 경로를 선택합니다.</span></span>
+                </li>
+              </ul>
+
+              <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-zinc-300">
+                <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5" data-i18n="cb.meta1">장르: 전략 로그라이크 덱빌딩</span>
+                <span class="rounded-lg border border-teal-400/25 bg-teal-500/10 px-3 py-1.5 text-teal-200" data-i18n="cb.meta2">플랫폼: PC (Steam) 개발 중</span>
+              </div>
+            </div>
+
+            <!-- 우측: 16:9 데스크톱 프레임 쇼케이스 + 3 썸네일 -->
+            <div class="lg:col-span-7">
+              <div class="desktop-frame w-full">
+                <button type="button" id="cbMainBtn" class="desktop-frame-inner group relative block w-full focus:outline-none focus:ring-2 focus:ring-teal-400" aria-label="Zoom Cubeast screenshot">
+                  <img id="cbMainImg" src="images/04b_battle_pokemon_cam.png" alt="Cubeast 3D Battle" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                  <span class="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/75 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">
+                    <i data-lucide="zoom-in" class="h-3.5 w-3.5 text-teal-300"></i>
+                    <span data-i18n="common.zoom">확대</span>
+                  </span>
+                </button>
+              </div>
+              <p id="cbCaption" class="mt-3 text-center text-xs font-semibold text-zinc-300" data-i18n="cb.shot0Cap">6면 코어 큐브 &amp; 카드 전술 전투 화면</p>
+
+              <div class="mt-3 grid grid-cols-3 gap-2.5" role="tablist" aria-label="Cubeast Screenshots">
+                <button type="button" role="tab" aria-selected="true" data-showcase="cb" data-idx="0" class="thumb-btn-teal overflow-hidden rounded-xl border border-white/10 bg-black/40 p-1 text-left transition hover:border-teal-400/60">
+                  <img src="images/04b_battle_pokemon_cam.png" alt="Battle" class="aspect-video w-full rounded-lg object-cover" loading="lazy" />
+                  <span class="mt-1.5 block truncate px-1 text-center text-[11px] font-bold text-zinc-200" data-i18n="cb.thumb0">3D 전술 전투</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-showcase="cb" data-idx="1" class="thumb-btn-teal overflow-hidden rounded-xl border border-white/10 bg-black/40 p-1 text-left transition hover:border-teal-400/60">
+                  <img src="images/03d_seamless_fork_3d.png" alt="Exploration" class="aspect-video w-full rounded-lg object-cover" loading="lazy" />
+                  <span class="mt-1.5 block truncate px-1 text-center text-[11px] font-bold text-zinc-200" data-i18n="cb.thumb1">심리스 3D 탐험</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-showcase="cb" data-idx="2" class="thumb-btn-teal overflow-hidden rounded-xl border border-white/10 bg-black/40 p-1 text-left transition hover:border-teal-400/60">
+                  <img src="images/01_forge.png" alt="Workshop" class="aspect-video w-full rounded-lg object-cover" loading="lazy" />
+                  <span class="mt-1.5 block truncate px-1 text-center text-[11px] font-bold text-zinc-200" data-i18n="cb.thumb2">큐비스트 공방</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 인터랙티브 미디어 갤러리 (필터 + 전체 라이트박스) -->
+    <!-- ========================================================= -->
+    <section id="gallery" class="border-t border-white/10 bg-white/[0.015] py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6">
+        <div class="reveal mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <span class="font-display text-xs font-extrabold uppercase tracking-[0.2em] text-orange-400" data-i18n="gallery.eyebrow">MEDIA GALLERY</span>
+            <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="gallery.title">실제 인게임 스크린샷 &amp; 시안</h2>
+            <p class="mt-2 text-sm text-zinc-400" data-i18n="gallery.desc">이미지를 클릭하면 원본 해상도 라이트박스에서 좌우로 탐색할 수 있습니다.</p>
           </div>
 
-          <div class="contact-cards">
-            <div class="contact-item">
-              <div class="contact-item-info">
-                <small>공식 이메일</small>
-                <strong id="studioEmail" style="white-space: nowrap; font-size: clamp(0.82rem, 3.4vw, 1.05rem);">sunsetstudiogm@gmail.com</strong>
+          <!-- 필터 버튼 -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Gallery Filter">
+            <button type="button" data-gallery-filter="all" class="gallery-filter-btn rounded-full bg-gradient-to-r from-orange-500 to-rose-600 px-4 py-2 text-xs font-bold text-white shadow transition" data-i18n="gallery.filterAll">전체 (11)</button>
+            <button type="button" data-gallery-filter="deadbeats" class="gallery-filter-btn rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-zinc-300 transition hover:bg-white/10 hover:text-white">Dead Beats</button>
+            <button type="button" data-gallery-filter="lighttown" class="gallery-filter-btn rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-zinc-300 transition hover:bg-white/10 hover:text-white" data-i18n="gallery.filterLighttown">불빛 마을</button>
+            <button type="button" data-gallery-filter="cubeast" class="gallery-filter-btn rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-zinc-300 transition hover:bg-white/10 hover:text-white">Cubeast</button>
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 스튜디오 철학 & 출시 로드맵 -->
+    <!-- ========================================================= -->
+    <section id="studio" class="border-t border-white/10 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="font-display text-xs font-extrabold uppercase tracking-[0.2em] text-orange-400" data-i18n="studio.eyebrow">ABOUT SUNSETSTUDIO</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="studio.title">규칙의 깊이와 선명한 손맛을 빚는 스튜디오</h2>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base" data-i18n="studio.desc">
+            SunSetStudio(SSSD)는 플레이어가 첫 10초 만에 규칙을 이해하고, 마지막 한 판까지 손맛과 전략의 재미에 몰입할 수 있는 인디 게임을 제작합니다.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <article class="reveal glass-card rounded-3xl p-7 transition hover:-translate-y-1 hover:border-orange-400/30">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500/25 to-rose-500/15 text-orange-300">
+              <i data-lucide="sparkles" class="h-6 w-6"></i>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold text-white" data-i18n="studio.c1Title">첫 타격부터 느껴지는 손맛</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400" data-i18n="studio.c1Desc">
+              리듬의 PERFECT 타격감, 어둠을 가르는 손전등과 관통 화력, 입체 큐브 연쇄까지—조작 하나하나의 피드백을 최우선으로 다듬습니다.
+            </p>
+          </article>
+
+          <article class="reveal glass-card rounded-3xl p-7 transition hover:-translate-y-1 hover:border-orange-400/30">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500/25 to-orange-500/15 text-amber-300">
+              <i data-lucide="eye" class="h-6 w-6"></i>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold text-white" data-i18n="studio.c2Title">개성 뚜렷한 세계와 가독성</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400" data-i18n="studio.c2Desc">
+              1964년 B급 호러 필름, 불 꺼진 어둠의 도시, 큐빅 전술 공방까지 각 작품의 세계관을 한눈에 읽히는 UI와 화풍으로 구현합니다.
+            </p>
+          </article>
+
+          <article class="reveal glass-card rounded-3xl p-7 transition hover:-translate-y-1 hover:border-orange-400/30">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-500/15 text-emerald-300">
+              <i data-lucide="heart-handshake" class="h-6 w-6"></i>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold text-white" data-i18n="studio.c3Title">플레이어 친화적 출시 원칙</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400" data-i18n="studio.c3Desc">
+              모바일 무료 타이틀에서도 강제 전면 광고나 확률형 뽑기를 지양하고, 공정하고 투명한 플레이 경험을 지향합니다.
+            </p>
+          </article>
+        </div>
+
+        <!-- 출시 현황 요약 표 -->
+        <div class="reveal glass-card mt-10 overflow-hidden rounded-3xl">
+          <div class="border-b border-white/10 px-6 py-4 sm:px-8">
+            <h3 class="font-display text-base font-extrabold text-white sm:text-lg" data-i18n="roadmap.title">출시 및 개발 현황</h3>
+          </div>
+          <div class="divide-y divide-white/10">
+            <div class="grid grid-cols-1 items-center gap-3 px-6 py-4 sm:grid-cols-12 sm:px-8">
+              <div class="sm:col-span-4">
+                <div class="font-display font-extrabold text-white">Dead Beats: Salt Cove 1964</div>
+                <div class="text-xs text-zinc-400" data-i18n="db.genreShort">좀비 리듬 액션</div>
               </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <a class="mini-btn" href="mailto:sunsetstudiogm@gmail.com?subject=%5BSunSetStudio%20%2F%20Cubeast%5D%20%EB%AC%B8%EC%9D%98">메일 보내기</a>
-                <button class="mini-btn" type="button" id="copyEmailBtn" style="background: var(--bg-surface); color: var(--teal-dark); box-shadow: var(--shadow-sm);">복사</button>
+              <div class="text-xs font-semibold text-zinc-300 sm:col-span-4">Mobile (Android / iOS)</div>
+              <div class="sm:col-span-4 sm:text-right">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-200">
+                  <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+                  <span data-i18n="status.mobileFreeSoon">곧 모바일 무료 출시</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 items-center gap-3 px-6 py-4 sm:grid-cols-12 sm:px-8">
+              <div class="sm:col-span-4">
+                <div class="font-display font-extrabold text-white" data-i18n="lt.title">불빛 마을 (LightTown)</div>
+                <div class="text-xs text-zinc-400" data-i18n="lt.genreShort">탑뷰 좀비 서바이벌 아케이드</div>
+              </div>
+              <div class="text-xs font-semibold text-zinc-300 sm:col-span-4">Mobile (Android)</div>
+              <div class="sm:col-span-4 sm:text-right">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-200">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
+                  <span data-i18n="status.mobileFreeSoon">곧 모바일 무료 출시</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 items-center gap-3 px-6 py-4 sm:grid-cols-12 sm:px-8">
+              <div class="sm:col-span-4">
+                <div class="font-display font-extrabold text-white">Cubeast</div>
+                <div class="text-xs text-zinc-400" data-i18n="cb.genreShort">6면 코어 로그라이크 덱빌딩</div>
+              </div>
+              <div class="text-xs font-semibold text-zinc-300 sm:col-span-4">PC (Steam)</div>
+              <div class="sm:col-span-4 sm:text-right">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-teal-400/35 bg-teal-500/15 px-3 py-1 text-xs font-bold text-teal-200">
+                  <i data-lucide="wrench" class="h-3 w-3"></i>
+                  <span data-i18n="status.pcInDev">PC / Steam 개발 중</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 연락처 섹션 -->
+    <!-- ========================================================= -->
+    <section id="contact" class="pb-20 pt-4 sm:pb-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6">
+        <div class="reveal relative overflow-hidden rounded-[32px] border border-orange-400/25 bg-gradient-to-br from-orange-500/15 via-surface to-rose-950/25 p-8 shadow-sunset-glow sm:p-12">
+          <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <span class="font-display text-xs font-extrabold uppercase tracking-[0.2em] text-orange-300">CONTACT</span>
+              <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="contact.title">SunSetStudio에 문의하기</h2>
+              <p class="mt-3 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base" data-i18n="contact.desc">
+                퍼블리싱·미디어 협업, 모바일 및 Steam 출시 소식, 테스트 피드백 등 어떤 문의든 아래 공식 이메일로 편하게 연락해 주세요.
+              </p>
+              <p id="copyToast" role="status" aria-live="polite" class="mt-3 min-h-[20px] text-xs font-bold text-emerald-300"></p>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl border border-white/15 bg-black/45 p-5 backdrop-blur-md">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-300">
+                  <i data-lucide="mail" class="h-3.5 w-3.5"></i>
+                  <span data-i18n="contact.emailLabel">공식 이메일</span>
+                </div>
+                <div id="studioEmail" class="mt-2 whitespace-nowrap font-display text-[clamp(0.95rem,3.6vw,1.25rem)] font-extrabold tracking-tight text-white">sunsetstudiogm@gmail.com</div>
+                <div class="mt-4 flex flex-wrap gap-2.5">
+                  <a href="mailto:sunsetstudiogm@gmail.com?subject=%5BSunSetStudio%5D%20Inquiry" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:brightness-110">
+                    <i data-lucide="send" class="h-4 w-4"></i>
+                    <span data-i18n="contact.sendBtn">메일 보내기</span>
+                  </a>
+                  <button id="copyEmailBtn" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-bold text-zinc-100 transition hover:bg-white/15">
+                    <i data-lucide="copy" class="h-4 w-4"></i>
+                    <span data-i18n="contact.copyBtn">복사</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1596,208 +931,796 @@
   </main>
 
   <!-- 푸터 -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
+  <footer class="border-t border-white/10 bg-black/30 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-6">
       <div>
-        <strong>SunSetStudio (SSSD)</strong> · Cubeast Official Page<br />
-        <span>© 2026 SunSetStudio. All rights reserved.</span>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-base font-extrabold text-white">SunSetStudio</span>
+          <span class="text-xs font-bold text-zinc-500">SSSD</span>
+        </div>
+        <p class="mt-1 text-xs text-zinc-500">© 2026 SunSetStudio. All rights reserved.</p>
       </div>
-      <div class="footer-links">
-        <a href="#studio">스튜디오</a>
-        <a href="#cubeast">Cubeast</a>
-        <a href="#gallery">시안 갤러리</a>
-        <a href="#release">출시 예정</a>
-        <a href="#contact">연락처</a>
-        <a href="#top">맨 위로 ↑</a>
+      <div class="flex flex-wrap items-center gap-5 text-xs font-semibold text-zinc-400">
+        <a href="#deadbeats" class="transition hover:text-white">Dead Beats</a>
+        <a href="#lighttown" data-i18n="nav.lighttown" class="transition hover:text-white">불빛 마을</a>
+        <a href="#cubeast" class="transition hover:text-white">Cubeast</a>
+        <a href="#gallery" data-i18n="nav.gallery" class="transition hover:text-white">갤러리</a>
+        <a href="#contact" data-i18n="nav.contact" class="transition hover:text-white">연락처</a>
+        <a href="#top" class="inline-flex items-center gap-1 text-orange-300 transition hover:text-orange-200">
+          <span data-i18n="footer.top">맨 위로</span>
+          <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+        </a>
       </div>
     </div>
   </footer>
 
-  <!-- 시안 이미지 확대 모달 -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
-    <div class="lightbox-dialog">
-      <div class="lightbox-top">
-        <div class="lightbox-title" id="lightboxTitle">시안 미리보기</div>
-        <div class="lightbox-controls">
-          <button class="lightbox-btn" type="button" id="lightboxPrev" aria-label="이전 시안">← 이전</button>
-          <button class="lightbox-btn" type="button" id="lightboxNext" aria-label="다음 시안">다음 →</button>
-          <button class="lightbox-btn" type="button" id="lightboxClose" aria-label="닫기">닫기 ✕</button>
+  <!-- 풀스크린 인터랙티브 라이트박스 모달 -->
+  <div id="lightbox" class="lightbox-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-xl sm:p-8" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lbTitle">
+    <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-surface shadow-2xl">
+      <div class="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="lbGameBadge" class="rounded-full bg-orange-500/20 px-2.5 py-0.5 text-[11px] font-bold text-orange-200">Dead Beats</span>
+            <span id="lbCounter" class="font-display text-xs font-bold text-zinc-400">1 / 11</span>
+          </div>
+          <h3 id="lbTitle" class="mt-1 truncate font-display text-sm font-extrabold text-white sm:text-base">Screenshot</h3>
+        </div>
+        <div class="flex shrink-0 items-center gap-2">
+          <button id="lbPrev" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-200 transition hover:bg-orange-500 hover:text-white" aria-label="Previous">
+            <i data-lucide="chevron-left" class="h-4 w-4"></i>
+          </button>
+          <button id="lbNext" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-200 transition hover:bg-orange-500 hover:text-white" aria-label="Next">
+            <i data-lucide="chevron-right" class="h-4 w-4"></i>
+          </button>
+          <button id="lbClose" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-200 transition hover:bg-rose-600 hover:text-white" aria-label="Close">
+            <i data-lucide="x" class="h-4 w-4"></i>
+          </button>
         </div>
       </div>
-      <div class="lightbox-frame">
-        <img id="lightboxImg" src="images/04b_battle_pokemon_cam.png" alt="Cubeast 시안 확대 이미지" />
+
+      <div class="relative flex min-h-[300px] flex-1 items-center justify-center overflow-hidden bg-[#060509] p-4 sm:p-6">
+        <img id="lbImg" src="images/deadbeats_lobby_card.jpg" alt="" class="max-h-[68vh] w-auto max-w-full rounded-xl object-contain shadow-2xl" />
       </div>
-      <p class="lightbox-desc" id="lightboxDesc"></p>
+
+      <div class="border-t border-white/10 bg-black/30 px-5 py-3.5">
+        <p id="lbDesc" class="text-xs leading-relaxed text-zinc-300 sm:text-sm"></p>
+      </div>
     </div>
   </div>
 
   <script>
     (function () {
-      // 모바일 메뉴 토글
-      var menuToggle = document.getElementById("menuToggle");
-      var primaryNav = document.getElementById("primaryNav");
-      if (menuToggle && primaryNav) {
-        menuToggle.addEventListener("click", function () {
-          var isOpen = primaryNav.classList.toggle("open");
-          menuToggle.setAttribute("aria-expanded", String(isOpen));
+      // =====================================================
+      // 1. 한/영 번역 사전 (KO / EN)
+      // =====================================================
+      var i18n = {
+        ko: {
+          'nav.games': '타이틀',
+          'nav.lighttown': '불빛 마을',
+          'nav.lighttownFull': '불빛 마을 (LightTown)',
+          'nav.gallery': '갤러리',
+          'nav.studio': '스튜디오',
+          'nav.contact': '문의하기',
+          'hero.badge1': '인디 게임 스튜디오 · SUNSETSTUDIO',
+          'hero.badge2': '모바일 2종 무료 출시 임박',
+          'hero.titleLine1': '해 질 녘, 손끝에 남는',
+          'hero.titleLine2': '강렬한 한 판의 재미',
+          'hero.lead': 'SunSetStudio는 단단한 규칙과 직관적인 타격감, 개성 있는 세계관을 빚는 인디 게임 스튜디오입니다. 곧 모바일 무료로 만날 두 작품과 PC/Steam 차기작을 공식 포트폴리오에서 확인하세요.',
+          'hero.stat1': '오리지널 타이틀',
+          'hero.stat2': '모바일 무료 출시 예정',
+          'hero.stat3': 'Steam 로그라이크 개발',
+          'hero.ctaPrimary': '3개 타이틀 살펴보기',
+          'hero.ctaSecondary': '스크린샷 갤러리',
+          'hero.tabLighttown': '불빛 마을',
+          'hero.viewDetail': '자세히 보기',
+          'overview.eyebrow': 'PORTFOLIO LINEUP',
+          'overview.title': 'SunSetStudio 게임 라인업',
+          'overview.desc': '모바일에서 가볍고 강렬하게 즐기는 무료 액션 2종과 PC 전략 로그라이크 1종을 선보입니다.',
+          'status.mobileFreeSoon': '곧 모바일 무료 출시',
+          'status.pcInDev': 'PC / Steam 개발 중',
+          'common.explore': '살펴보기',
+          'common.zoom': '확대',
+          'db.genreShort': '좀비 리듬 액션',
+          'db.cardDesc': '1964년 B급 영화 감성의 해변 마을에서 박자에 맞춰 배트를 휘둘러 좀비를 날리고, 낮에는 마을을 재건하는 원터치 리듬 액션.',
+          'db.statusBadge': '곧 모바일 무료 출시 · Coming Soon (Mobile Free)',
+          'db.platformBadge': 'Android / iOS',
+          'db.tagline': '박자에 맞춰 휘둘러라! 1964년 B급 호러 영화 속 원터치 좀비 리듬 액션',
+          'db.story': '1964년 여름, 해변 마을 솔트 코브에 진짜 좀비가 나타났습니다. 빚쟁이를 피해 숨어 있던 영화감독 레니는 머리에 16mm 카메라를 묶고 소품 배트를 든 채 밤거리로 나섭니다. 손가락 하나로 리듬에 맞춰 좀비를 시원하게 날려 보내고, 낮에는 생존자들과 반쯤 무너진 마을을 다시 세우세요.',
+          'db.f1Title': '손가락 하나 리듬 액션',
+          'db.f1Desc': '하늘색 신호엔 탭, 경고 신호엔 막고 받아치기, 방향별 스와이프로 다양한 좀비를 PERFECT 타격감으로 날려 버립니다.',
+          'db.f2Title': '거대 보스전 & 흥행 등급',
+          'db.f2Desc': '한 밤 한 곡의 절정에서 방파제 위 거대 보스 ‘라이프가드’와 격돌하고, 그 밤의 필름을 S 대박 ~ B 본전으로 평가받습니다.',
+          'db.f3Title': '낮에는 마을 재건 캠프',
+          'db.f3Desc': '빛나지 않는 생존자를 구출하고 밤에 모은 고철로 해변 마을을 복구해 다음 촬영을 더욱 유리하게 준비하세요.',
+          'db.f4Title': '정직한 모바일 무료 구성',
+          'db.f4Desc': '갑자기 뜨는 강제 전면 광고나 확률형 뽑기 없이, 원할 때만 선택하는 보상형 광고와 깔끔한 플레이에 집중했습니다.',
+          'db.meta1': '장르: 좀비 리듬 액션',
+          'db.meta2': '지원: 한국어 · 영어',
+          'db.meta3': '가격: 모바일 무료 (곧 출시)',
+          'db.shot0Cap': '1964 솔트 코브 로비 카드 · 라이프가드 보스전',
+          'lt.genreShort': '탑뷰 좀비 서바이벌 아케이드',
+          'lt.title': '불빛 마을 (LightTown)',
+          'lt.headingMain': '불빛 마을',
+          'lt.cardDesc': '햇빛이 사라진 어둠의 도시에서 손전등과 화력으로 감염자를 돌파하고, 꺼진 가로등과 인프라를 되살리는 도시 해방 액션.',
+          'lt.statusBadge': '곧 모바일 무료 출시 · Coming Soon (Mobile Free)',
+          'lt.platformBadge': 'Android · 모바일',
+          'lt.tagline': '해가 사라진 어둠의 도시, 손전등과 불빛으로 되찾는 탑뷰 좀비 서바이벌 아케이드',
+          'lt.story': '거대한 운석이 달에 충돌해 햇빛이 막혀 버린 세상. 끝없는 어둠 속에서 나타난 감염자들은 빛을 두려워합니다. 시청 야간 복구반의 마지막 기사가 되어 손전등 하나에 의지해 밤거리로 출동하고, 발전기와 가로등을 하나씩 켜며 도시 전체에 스스로의 아침을 되찾아 주세요.',
+          'lt.f1Title': '빛이 곧 무기이자 안식처',
+          'lt.f1Desc': '어둠 속 감염자는 빛 안에서 느려지고 약해집니다. 손전등 배터리와 불 켠 가로등 안전 지대를 활용해 어둠을 돌파하세요.',
+          'lt.f2Title': '낮의 정비 · 밤의 3분 출동',
+          'lt.f2Desc': '낮에는 증강 선택·장비 개조·출동 계획으로 전열을 가다듬고, 밤마다 3분간 거리에 나서 몰려드는 감염자 무리를 쓸어냅니다.',
+          'lt.f3Title': '13종 무기 & 11곳 인프라 해방',
+          'lt.f3Desc': '권총·기관단총·소총부터 화염병·테이저건·탐조등까지. 소방서·병원·경찰서·변전소를 점령하며 도시 해방률을 끌어올립니다.',
+          'lt.f4Title': '쾌감 넘치는 관통 성장',
+          'lt.f4Desc': '인프라와 화력을 강화할수록 한 발로 수십 마리를 꿰뚫는 폭발적인 성장 체감과 짧은 모바일 세션의 손맛을 선사합니다.',
+          'lt.meta1': '장르: 탑뷰 좀비 서바이벌 아케이드',
+          'lt.meta2': '지원: 한국어 · 영어',
+          'lt.meta3': '가격: 모바일 무료 (곧 출시)',
+          'lt.shot0Cap': '손전등 불빛 아래 보스 ‘용접 거인’과의 야간 결전',
+          'cb.genreShort': '6면 코어 로그라이크 덱빌딩',
+          'cb.cardDesc': '단 한 마리의 나만의 큐비스트를 공방에서 빚고, 6면 코어 큐브와 카드를 조합해 매 판 새로운 시너지를 설계하는 전략 덱빌딩.',
+          'cb.statusBadge': 'PC / Steam 개발 중 · In Development',
+          'cb.subName': '큐비스트',
+          'cb.tagline': '여섯 면의 코어 위에 빚는 나만의 큐비스트 · 6면 코어 로그라이크 덱빌딩',
+          'cb.story': '수많은 일회성 유닛 대신 단 한 마리의 파트너 ‘큐비스트’를 공방에서 직접 빚어 여정을 떠납니다. 6개의 면으로 이루어진 입체 코어 큐브와 카드를 조합하고, 전장 위 심리스 3D 갈림길을 돌파하며 매 판 전혀 다른 전술 빌드를 완성하세요.',
+          'cb.b1Head': '나만의 큐비스트 1마리:',
+          'cb.b1Body': '몸틀·컬러·표정·자유 부착물까지 직접 제작해 끝까지 함께 성장합니다.',
+          'cb.b2Head': '큐비스트 공방 (Workshop):',
+          'cb.b2Body': '6면 코어 파츠를 교체·강화하고 56종 색·표면 패턴으로 개성을 완성합니다.',
+          'cb.b3Head': '6면 코어 큐브 & 3D 갈림길:',
+          'cb.b3Body': '예고된 적의 패턴을 입체 큐브 덱으로 돌파하고 심리스 3D 분기 경로를 선택합니다.',
+          'cb.meta1': '장르: 전략 로그라이크 덱빌딩',
+          'cb.meta2': '플랫폼: PC (Steam) 개발 중',
+          'cb.shot0Cap': '6면 코어 큐브 & 카드 전술 전투 화면',
+          'cb.thumb0': '3D 전술 전투',
+          'cb.thumb1': '심리스 3D 탐험',
+          'cb.thumb2': '큐비스트 공방',
+          'gallery.eyebrow': 'MEDIA GALLERY',
+          'gallery.title': '실제 인게임 스크린샷 & 시안',
+          'gallery.desc': '이미지를 클릭하면 원본 해상도 라이트박스에서 좌우로 탐색할 수 있습니다.',
+          'gallery.filterAll': '전체 (11)',
+          'gallery.filterLighttown': '불빛 마을',
+          'studio.eyebrow': 'ABOUT SUNSETSTUDIO',
+          'studio.title': '규칙의 깊이와 선명한 손맛을 빚는 스튜디오',
+          'studio.desc': 'SunSetStudio(SSSD)는 플레이어가 첫 10초 만에 규칙을 이해하고, 마지막 한 판까지 손맛과 전략의 재미에 몰입할 수 있는 인디 게임을 제작합니다.',
+          'studio.c1Title': '첫 타격부터 느껴지는 손맛',
+          'studio.c1Desc': '리듬의 PERFECT 타격감, 어둠을 가르는 손전등과 관통 화력, 입체 큐브 연쇄까지—조작 하나하나의 피드백을 최우선으로 다듬습니다.',
+          'studio.c2Title': '개성 뚜렷한 세계와 가독성',
+          'studio.c2Desc': '1964년 B급 호러 필름, 불 꺼진 어둠의 도시, 큐빅 전술 공방까지 각 작품의 세계관을 한눈에 읽히는 UI와 화풍으로 구현합니다.',
+          'studio.c3Title': '플레이어 친화적 출시 원칙',
+          'studio.c3Desc': '모바일 무료 타이틀에서도 강제 전면 광고나 확률형 뽑기를 지양하고, 공정하고 투명한 플레이 경험을 지향합니다.',
+          'roadmap.title': '출시 및 개발 현황',
+          'contact.title': 'SunSetStudio에 문의하기',
+          'contact.desc': '퍼블리싱·미디어 협업, 모바일 및 Steam 출시 소식, 테스트 피드백 등 어떤 문의든 아래 공식 이메일로 편하게 연락해 주세요.',
+          'contact.emailLabel': '공식 이메일',
+          'contact.sendBtn': '메일 보내기',
+          'contact.copyBtn': '복사',
+          'contact.copied': '이메일 주소가 복사되었습니다: sunsetstudiogm@gmail.com',
+          'footer.top': '맨 위로'
+        },
+        en: {
+          'nav.games': 'Games',
+          'nav.lighttown': 'LightTown',
+          'nav.lighttownFull': 'LightTown (불빛 마을)',
+          'nav.gallery': 'Gallery',
+          'nav.studio': 'Studio',
+          'nav.contact': 'Contact',
+          'hero.badge1': 'INDIE GAME STUDIO · SUNSETSTUDIO',
+          'hero.badge2': '2 Mobile Free Titles Coming Soon',
+          'hero.titleLine1': 'Crafted at Dusk.',
+          'hero.titleLine2': 'Built for Unforgettable Play.',
+          'hero.lead': 'SunSetStudio crafts bold indie games with crisp game feel, clear rules, and memorable worlds. Explore our two upcoming free mobile titles and our PC/Steam tactical roguelike.',
+          'hero.stat1': 'Original Titles',
+          'hero.stat2': 'Mobile Free Coming Soon',
+          'hero.stat3': 'Steam Roguelike in Dev',
+          'hero.ctaPrimary': 'Explore All 3 Games',
+          'hero.ctaSecondary': 'Screenshot Gallery',
+          'hero.tabLighttown': 'LightTown',
+          'hero.viewDetail': 'View Details',
+          'overview.eyebrow': 'PORTFOLIO LINEUP',
+          'overview.title': 'SunSetStudio Game Lineup',
+          'overview.desc': 'Two punchy free-to-play mobile action titles launching soon alongside our PC/Steam roguelike deckbuilder.',
+          'status.mobileFreeSoon': 'Coming Soon · Mobile Free',
+          'status.pcInDev': 'In Development · PC / Steam',
+          'common.explore': 'Explore',
+          'common.zoom': 'Zoom',
+          'db.genreShort': 'Zombie Rhythm Action',
+          'db.cardDesc': 'Swing your bat on the beat in a 1964 B-movie beach town, battle giant bosses, and rebuild Salt Cove by day.',
+          'db.statusBadge': 'Coming Soon · Mobile Free',
+          'db.platformBadge': 'Android / iOS',
+          'db.tagline': 'Swing on the Beat! One-Thumb Zombie Rhythm Action in a 1964 B-Movie',
+          'db.story': 'Summer 1964. Real zombies crawl into the beach town of Salt Cove. Washed-up director Lenny straps a 16mm camera to his head, grabs a prop bat, and steps into the night. Land PERFECT hits to the rhythm, survive giant boss showdowns, and rebuild the town with rescued locals by day.',
+          'db.f1Title': 'One-Thumb Rhythm Action',
+          'db.f1Desc': 'Tap sky-blue cues on the beat, block & counter warning strikes, and swipe directionally to send zombies flying with crisp PERFECT feedback.',
+          'db.f2Title': 'Giant Bosses & Film Grades',
+          'db.f2Desc': 'Each night plays out to one track climaxing against The Lifeguard on the breakwater. Earn S Boffo to B Fair grades on every reel.',
+          'db.f3Title': 'Daytime Base Camp',
+          'db.f3Desc': 'Spare unlit survivors during night shoots and spend scrap to restore Salt Cove buildings for stronger future runs.',
+          'db.f4Title': 'Fair Free-to-Play Design',
+          'db.f4Desc': 'Zero forced pop-up interstitial ads and zero gacha. Only optional rewarded ads and clean, responsive rhythm action.',
+          'db.meta1': 'Genre: Zombie Rhythm Action',
+          'db.meta2': 'Languages: Korean · English',
+          'db.meta3': 'Price: Mobile Free (Coming Soon)',
+          'db.shot0Cap': '1964 Salt Cove Lobby Card · Lifeguard Boss Battle',
+          'lt.genreShort': 'Top-Down Zombie Survival Arcade',
+          'lt.title': 'LightTown (불빛 마을)',
+          'lt.headingMain': 'LightTown',
+          'lt.cardDesc': 'Reclaim a darkened city after a moon-impact blackout. Cut through infected hordes with flashlight beams and restore every streetlight.',
+          'lt.statusBadge': 'Coming Soon · Mobile Free',
+          'lt.platformBadge': 'Android · Mobile',
+          'lt.tagline': 'Reclaim the Darkened Streets One Streetlight at a Time',
+          'lt.story': 'After a meteor shifts the moon and blocks out the sun, infected creatures emerge from the endless dark—fearing only bright light. As the last municipal night-shift technician, arm yourself with a flashlight and arsenal to liberate 11 city facilities and bring back dawn through city light.',
+          'lt.f1Title': 'Light Is Weapon & Sanctuary',
+          'lt.f1Desc': 'Infected enemies weaken and slow under bright beams. Manage flashlight cells and expand illuminated streetlight safe zones.',
+          'lt.f2Title': 'Day Prep · 3-Min Night Sorties',
+          'lt.f2Desc': 'Pick augments, upgrade weapons, and plan routes during brief twilight, then brave intense 3-minute night sorties.',
+          'lt.f3Title': '13 Weapons & 11 City Facilities',
+          'lt.f3Desc': 'Unlock pistols, SMGs, rifles, molotovs, tasers, and searchlights while liberating fire stations, hospitals, and substations.',
+          'lt.f4Title': 'Explosive Piercing Progression',
+          'lt.f4Desc': 'Upgrade city infrastructure to scale piercing firepower that rips through massive swarms in snappy mobile sessions.',
+          'lt.meta1': 'Genre: Top-Down Zombie Survival Arcade',
+          'lt.meta2': 'Languages: Korean · English',
+          'lt.meta3': 'Price: Mobile Free (Coming Soon)',
+          'lt.shot0Cap': 'Night boss clash against the Welder Giant under flashlight beams',
+          'cb.genreShort': '6-Face Core Roguelike Deckbuilder',
+          'cb.cardDesc': 'Craft a single companion Cubeast in the workshop and master a 6-face core cube deck across seamless 3D runs.',
+          'cb.statusBadge': 'In Development · PC / Steam',
+          'cb.subName': '',
+          'cb.tagline': 'Forge One Companion · Master the 6-Face Core Cube Deck',
+          'cb.story': 'Instead of disposable units, build one companion Cubeast from scratch in the workshop and take it through every run. Rotate and link your 6-face core cube with tactical cards while navigating seamless 3D branching stages.',
+          'cb.b1Head': 'One Custom Cubeast:',
+          'cb.b1Body': 'Customize body chassis, 56 colors, surface patterns, expressions, and attachments.',
+          'cb.b2Head': 'Cubeast Workshop:',
+          'cb.b2Body': 'Swap and upgrade core faces between fights to sculpt lethal turn-by-turn synergies.',
+          'cb.b3Head': '6-Face Core & Seamless 3D:',
+          'cb.b3Body': 'Counter telegraphed enemy intents with 3D cube combos and choose branching 3D paths.',
+          'cb.meta1': 'Genre: Tactical Roguelike Deckbuilder',
+          'cb.meta2': 'Platform: PC (Steam) In Development',
+          'cb.shot0Cap': '6-Face Core Cube & Card Tactical Battle',
+          'cb.thumb0': '3D Tactical Battle',
+          'cb.thumb1': 'Seamless 3D Paths',
+          'cb.thumb2': 'Cubeast Workshop',
+          'gallery.eyebrow': 'MEDIA GALLERY',
+          'gallery.title': 'In-Game Screenshots & Concept Visuals',
+          'gallery.desc': 'Click any image to inspect full resolution in the interactive lightbox.',
+          'gallery.filterAll': 'All (11)',
+          'gallery.filterLighttown': 'LightTown',
+          'studio.eyebrow': 'ABOUT SUNSETSTUDIO',
+          'studio.title': 'Deep Mechanics, Bold Feel',
+          'studio.desc': 'SunSetStudio (SSSD) builds indie games that read clearly in the first ten seconds and stay deeply rewarding until the final boss.',
+          'studio.c1Title': 'Tactile Game Feel First',
+          'studio.c1Desc': 'From PERFECT rhythm hits to piercing night-street firefights and snappy cube combos, every input is tuned for impact.',
+          'studio.c2Title': 'Distinct Worlds & Clarity',
+          'studio.c2Desc': '1964 B-movie horror, blackout survival streets, and vibrant cubic workshops—each paired with crisp, readable UI.',
+          'studio.c3Title': 'Player-First Philosophy',
+          'studio.c3Desc': 'Even in free mobile releases, we avoid forced interstitials and gacha in favor of honest, rewarding gameplay.',
+          'roadmap.title': 'Release & Development Status',
+          'contact.title': 'Get in Touch with SunSetStudio',
+          'contact.desc': 'For publishing, press inquiries, launch updates, or playtest feedback, reach us anytime at our official studio email.',
+          'contact.emailLabel': 'Official Email',
+          'contact.sendBtn': 'Send Email',
+          'contact.copyBtn': 'Copy',
+          'contact.copied': 'Email copied to clipboard: sunsetstudiogm@gmail.com',
+          'footer.top': 'Back to top'
+        }
+      };
+
+      // =====================================================
+      // 2. 미디어 데이터 (11장 전체, 라이트박스 & 쇼케이스 공유)
+      // =====================================================
+      var mediaItems = [
+        // Dead Beats (0..3)
+        {
+          id: 0,
+          game: 'deadbeats',
+          aspect: 'portrait',
+          src: 'images/deadbeats_lobby_card.jpg',
+          gameLabel: { ko: 'Dead Beats', en: 'Dead Beats' },
+          badgeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/30',
+          title: { ko: '1964 솔트 코브 로비 카드', en: '1964 Salt Cove Lobby Card' },
+          desc: {
+            ko: '1964년 극장 로비 카드 감성으로 연출된 라이프가드 보스전 대표 비주얼.',
+            en: 'Retro 1964 theater lobby card visual showcasing The Lifeguard boss encounter.'
+          }
+        },
+        {
+          id: 1,
+          game: 'deadbeats',
+          aspect: 'portrait',
+          src: 'images/deadbeats_boss.jpg',
+          gameLabel: { ko: 'Dead Beats', en: 'Dead Beats' },
+          badgeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/30',
+          title: { ko: '방파제 보스 ‘라이프가드’ PERFECT 타격', en: 'The Lifeguard Boss — PERFECT Hit' },
+          desc: {
+            ko: '곡의 절정에서 등대 앞 거대 보스와 박자 공방을 벌이며 PERFECT 콤보를 이어갑니다.',
+            en: 'Clash on the beat against the towering Lifeguard beneath the lighthouse.'
+          }
+        },
+        {
+          id: 2,
+          game: 'deadbeats',
+          aspect: 'portrait',
+          src: 'images/deadbeats_rhythm.jpg',
+          gameLabel: { ko: 'Dead Beats', en: 'Dead Beats' },
+          badgeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/30',
+          title: { ko: '원터치 리듬 액션 & 심장 박자 바', en: 'One-Thumb Rhythm & Heartbeat Bar' },
+          desc: {
+            ko: '하늘색으로 빛나는 좀비와 하단 심장 박자 바에 맞춰 직관적으로 배트를 휘두릅니다.',
+            en: 'Read sky-blue cues and swing in sync with the bottom heartbeat rhythm bar.'
+          }
+        },
+        {
+          id: 3,
+          game: 'deadbeats',
+          aspect: 'portrait',
+          src: 'images/deadbeats_day_town.jpg',
+          gameLabel: { ko: 'Dead Beats', en: 'Dead Beats' },
+          badgeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/30',
+          title: { ko: '낮 베이스캠프 — 해변 마을 재건', en: 'Daytime Base Camp — Town Rebuilding' },
+          desc: {
+            ko: '밤에 구출한 주민과 모은 자원으로 감시탑·무기고·소품실·의무실·농장을 복구합니다.',
+            en: 'Spend salvaged scrap to rebuild Salt Cove facilities with rescued townsfolk.'
+          }
+        },
+        // LightTown (4..7)
+        {
+          id: 4,
+          game: 'lighttown',
+          aspect: 'portrait',
+          src: 'images/lighttown_boss.jpg',
+          gameLabel: { ko: '불빛 마을', en: 'LightTown' },
+          badgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/30',
+          title: { ko: '야간 보스 ‘용접 거인’ 결전', en: 'Night Boss Clash — Welder Giant' },
+          desc: {
+            ko: '손전등 불빛으로 어둠을 밝히며 보스 ‘용접 거인’과 감염자 무리를 상대하는 야간 전투.',
+            en: 'Illuminate the dark asphalt and battle the Welder Giant boss and surrounding infected.'
+          }
+        },
+        {
+          id: 5,
+          game: 'lighttown',
+          aspect: 'portrait',
+          src: 'images/lighttown_horde.jpg',
+          gameLabel: { ko: '불빛 마을', en: 'LightTown' },
+          badgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/30',
+          title: { ko: '어둠 속 감염자 웨이브 돌파', en: 'Breaking Through Night Zombie Hordes' },
+          desc: {
+            ko: '사방에서 몰려드는 감염자 무리를 손전등 원뿔 빛과 화력으로 뚫고 지나가는 서바이벌 액션.',
+            en: 'Weaken swarms inside your flashlight cone and carve a path through dense hordes.'
+          }
+        },
+        {
+          id: 6,
+          game: 'lighttown',
+          aspect: 'portrait',
+          src: 'images/lighttown_generator.jpg',
+          gameLabel: { ko: '불빛 마을', en: 'LightTown' },
+          badgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/30',
+          title: { ko: '인프라 발전기 가동 & 구역 해방', en: 'Generator Activation & Sector Liberation' },
+          desc: {
+            ko: '정수장 등 꺼진 도시 인프라의 발전기를 지켜 가동하고 안전한 불빛 구역을 넓혀갑니다.',
+            en: 'Defend power generators at key city facilities to restore streetlights and safe zones.'
+          }
+        },
+        {
+          id: 7,
+          game: 'lighttown',
+          aspect: 'portrait',
+          src: 'images/lighttown_taser.jpg',
+          gameLabel: { ko: '불빛 마을', en: 'LightTown' },
+          badgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/30',
+          title: { ko: '어둠의 거리 탐색 & 테이저건 장비', en: 'Blackout Streets & Taser Loadout' },
+          desc: {
+            ko: '달 충돌 뒤 재난 문자가 울리는 밤거리에서 다양한 보조 무기를 확보해 전술을 확장합니다.',
+            en: 'Navigate blackout city blocks under emergency alerts and equip tactical sidearms.'
+          }
+        },
+        // Cubeast (8..10)
+        {
+          id: 8,
+          game: 'cubeast',
+          aspect: 'landscape',
+          src: 'images/04b_battle_pokemon_cam.png',
+          gameLabel: { ko: 'Cubeast', en: 'Cubeast' },
+          badgeClass: 'bg-teal-500/20 text-teal-200 border-teal-400/30',
+          title: { ko: '6면 코어 큐브 & 카드 전술 전투', en: '6-Face Core Cube & Card Battle' },
+          desc: {
+            ko: '3D 전장에서 나만의 큐비스트와 6면 코어 큐브, 카드를 조합해 예고된 적의 패턴을 돌파합니다.',
+            en: 'Combine your companion Cubeast, 6-face core cube, and cards to counter enemy intents.'
+          }
+        },
+        {
+          id: 9,
+          game: 'cubeast',
+          aspect: 'landscape',
+          src: 'images/03d_seamless_fork_3d.png',
+          gameLabel: { ko: 'Cubeast', en: 'Cubeast' },
+          badgeClass: 'bg-teal-500/20 text-teal-200 border-teal-400/30',
+          title: { ko: '심리스 3D 갈림길 탐험', en: 'Seamless 3D Branching Exploration' },
+          desc: {
+            ko: '화면 전환 없이 이어지는 3D 분기 경로에서 전투·이벤트·보스 스테이지를 선택합니다.',
+            en: 'Choose your next battle, event, or boss route directly across seamless 3D stages.'
+          }
+        },
+        {
+          id: 10,
+          game: 'cubeast',
+          aspect: 'landscape',
+          src: 'images/01_forge.png',
+          gameLabel: { ko: 'Cubeast', en: 'Cubeast' },
+          badgeClass: 'bg-teal-500/20 text-teal-200 border-teal-400/30',
+          title: { ko: '큐비스트 공방 커스터마이징', en: 'Cubeast Workshop Customization' },
+          desc: {
+            ko: '몸틀, 56종 색·표면 패턴, 표정과 자유 부착물을 조합해 나만의 큐비스트 1마리를 완성합니다.',
+            en: 'Sculpt a one-of-a-kind Cubeast with body frames, 56 colors, patterns, and attachments.'
+          }
+        }
+      ];
+
+      // 히어로 스포트라이트 3개 타이틀 데이터
+      var heroTabsData = [
+        {
+          mediaId: 0,
+          anchor: '#deadbeats',
+          statusBadge: { ko: '곧 모바일 무료 출시', en: 'Coming Soon · Mobile Free' },
+          sub: { ko: 'COMING SOON · MOBILE FREE', en: 'COMING SOON · MOBILE FREE' },
+          title: { ko: 'Dead Beats: Salt Cove 1964', en: 'Dead Beats: Salt Cove 1964' },
+          desc: {
+            ko: '1964년 해변 마을에서 박자에 맞춰 배트를 휘두르는 원터치 좀비 리듬 액션',
+            en: 'One-thumb zombie rhythm action set in a 1964 B-movie beach town'
+          },
+          platform: { ko: 'Android / iOS · 모바일 무료 출시 예정', en: 'Android / iOS · Free on Mobile Soon' }
+        },
+        {
+          mediaId: 4,
+          anchor: '#lighttown',
+          statusBadge: { ko: '곧 모바일 무료 출시', en: 'Coming Soon · Mobile Free' },
+          sub: { ko: 'COMING SOON · MOBILE FREE', en: 'COMING SOON · MOBILE FREE' },
+          title: { ko: '불빛 마을 (LightTown)', en: 'LightTown (불빛 마을)' },
+          desc: {
+            ko: '해가 사라진 어둠의 도시에서 손전등과 화력으로 거리의 불빛을 되살리는 서바이벌 액션',
+            en: 'Reclaim blackout city streets one streetlight at a time in top-down zombie survival'
+          },
+          platform: { ko: 'Android · 모바일 무료 출시 예정', en: 'Android · Free on Mobile Soon' }
+        },
+        {
+          mediaId: 8,
+          anchor: '#cubeast',
+          statusBadge: { ko: 'PC / Steam 개발 중', en: 'PC / Steam · In Dev' },
+          sub: { ko: 'IN DEVELOPMENT · PC / STEAM', en: 'IN DEVELOPMENT · PC / STEAM' },
+          title: { ko: 'Cubeast', en: 'Cubeast' },
+          desc: {
+            ko: '단 한 마리의 큐비스트를 공방에서 빚고 6면 코어 큐브로 전술을 완성하는 로그라이크 덱빌딩',
+            en: 'Forge one companion Cubeast and master a 6-face core cube roguelike deckbuilder'
+          },
+          platform: { ko: 'PC (Steam) · 개발 중', en: 'PC (Steam) · In Development' }
+        }
+      ];
+
+      // 상태
+      var currentLang = 'ko';
+      try {
+        var saved = localStorage.getItem('sssd_lang');
+        if (saved === 'en' || saved === 'ko') currentLang = saved;
+      } catch (e) {}
+
+      var activeHeroTab = 0;
+      var activeGalleryFilter = 'all';
+      var showcaseState = { db: 0, lt: 0, cb: 0 };
+      var showcaseMediaMap = {
+        db: [0, 1, 2, 3],
+        lt: [4, 5, 6, 7],
+        cb: [8, 9, 10]
+      };
+      var lbList = mediaItems.slice();
+      var lbIndex = 0;
+
+      // =====================================================
+      // 3. 히어로 스포트라이트 업데이트
+      // =====================================================
+      function renderHeroSpotlight(idx) {
+        activeHeroTab = idx;
+        var tab = heroTabsData[idx];
+        var item = mediaItems[tab.mediaId];
+
+        document.getElementById('heroStageBg').src = item.src;
+        var mainImg = document.getElementById('heroStageImg');
+        mainImg.src = item.src;
+        mainImg.alt = tab.title[currentLang];
+
+        document.getElementById('heroStatusBadge').textContent = tab.statusBadge[currentLang];
+        document.getElementById('heroStageSub').textContent = tab.sub[currentLang];
+        document.getElementById('heroStageTitle').textContent = tab.title[currentLang];
+        document.getElementById('heroStageDesc').textContent = tab.desc[currentLang];
+        document.getElementById('heroPlatformText').querySelector('span').textContent = tab.platform[currentLang];
+        document.getElementById('heroAnchorLink').setAttribute('href', tab.anchor);
+
+        document.querySelectorAll('.hero-tab').forEach(function (btn) {
+          var isSelected = Number(btn.getAttribute('data-hero-tab')) === idx;
+          btn.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            btn.className = 'hero-tab rounded-full px-3.5 py-1.5 text-xs font-bold transition bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow';
+          } else {
+            btn.className = 'hero-tab rounded-full px-3.5 py-1.5 text-xs font-bold transition bg-white/5 text-zinc-300 hover:bg-white/10 hover:text-white';
+          }
         });
-        primaryNav.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            primaryNav.classList.remove("open");
-            menuToggle.setAttribute("aria-expanded", "false");
+      }
+
+      document.querySelectorAll('.hero-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderHeroSpotlight(Number(btn.getAttribute('data-hero-tab')));
+        });
+      });
+
+      document.getElementById('heroStageBtn').addEventListener('click', function () {
+        openLightboxById(heroTabsData[activeHeroTab].mediaId, mediaItems);
+      });
+
+      // =====================================================
+      // 4. 각 타이틀 개별 쇼케이스 스위처
+      // =====================================================
+      function updateShowcase(key, localIdx) {
+        showcaseState[key] = localIdx;
+        var mediaId = showcaseMediaMap[key][localIdx];
+        var item = mediaItems[mediaId];
+
+        var imgEl = document.getElementById(key + 'MainImg');
+        var capEl = document.getElementById(key + 'Caption');
+        if (imgEl) {
+          imgEl.src = item.src;
+          imgEl.alt = item.title[currentLang];
+        }
+        if (capEl) {
+          capEl.textContent = item.title[currentLang] + ' — ' + item.desc[currentLang];
+        }
+
+        document.querySelectorAll('[data-showcase="' + key + '"]').forEach(function (btn) {
+          var isSel = Number(btn.getAttribute('data-idx')) === localIdx;
+          btn.setAttribute('aria-selected', String(isSel));
+        });
+      }
+
+      document.querySelectorAll('[data-showcase]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          updateShowcase(btn.getAttribute('data-showcase'), Number(btn.getAttribute('data-idx')));
+        });
+      });
+
+      ['db', 'lt', 'cb'].forEach(function (key) {
+        var mainBtn = document.getElementById(key + 'MainBtn');
+        if (mainBtn) {
+          mainBtn.addEventListener('click', function () {
+            var mediaId = showcaseMediaMap[key][showcaseState[key]];
+            var subset = showcaseMediaMap[key].map(function (id) { return mediaItems[id]; });
+            openLightboxById(mediaId, subset);
+          });
+        }
+      });
+
+      // =====================================================
+      // 5. 미디어 갤러리 렌더링 & 필터
+      // =====================================================
+      function renderGallery() {
+        var grid = document.getElementById('galleryGrid');
+        if (!grid) return;
+
+        var filtered = activeGalleryFilter === 'all'
+          ? mediaItems
+          : mediaItems.filter(function (item) { return item.game === activeGalleryFilter; });
+
+        grid.innerHTML = filtered.map(function (item) {
+          var imgClass = item.aspect === 'portrait'
+            ? 'h-full w-full object-contain p-2 transition duration-500 group-hover:scale-[1.03]'
+            : 'h-full w-full object-cover transition duration-500 group-hover:scale-105';
+          var bgBlur = item.aspect === 'portrait'
+            ? '<img src="' + item.src + '" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-xl" loading="lazy" />'
+            : '';
+
+          return (
+            '<article class="glass-card group flex flex-col overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-orange-400/35">' +
+              '<button type="button" data-open-media="' + item.id + '" class="relative block h-56 w-full overflow-hidden bg-[#07060A] focus:outline-none focus:ring-2 focus:ring-orange-400" aria-label="' + item.title[currentLang].replace(/"/g, '&quot;') + '">' +
+                bgBlur +
+                '<img src="' + item.src + '" alt="' + item.title[currentLang].replace(/"/g, '&quot;') + '" class="relative z-10 ' + imgClass + '" loading="lazy" />' +
+                '<span class="absolute left-3 top-3 z-20 rounded-full border px-2.5 py-0.5 text-[11px] font-bold backdrop-blur-md ' + item.badgeClass + '">' + item.gameLabel[currentLang] + '</span>' +
+              '</button>' +
+              '<div class="flex flex-1 flex-col p-4">' +
+                '<h3 class="font-display text-sm font-extrabold text-white">' + item.title[currentLang] + '</h3>' +
+                '<p class="mt-1.5 text-xs leading-relaxed text-zinc-400">' + item.desc[currentLang] + '</p>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-open-media]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openLightboxById(Number(btn.getAttribute('data-open-media')), filtered);
           });
         });
       }
 
-      // Cubeast 시안 미리보기 & 라이트박스 데이터
-      var slides = [
-        {
-          src: "images/04b_battle_pokemon_cam.png",
-          alt: "Cubeast 3D 전투 화면 시안",
-          title: "6면 코어 큐브 & 카드 전술 전투",
-          desc: "3D 전장에서 나만의 큐비스트와 코어 큐브, 카드를 조합해 적의 예고된 공격과 방어에 대응합니다."
-        },
-        {
-          src: "images/03d_seamless_fork_3d.png",
-          alt: "Cubeast 3D 심리스 탐험 갈림길 시안",
-          title: "심리스 3D 갈림길 탐험",
-          desc: "화면 전환 없이 이어지는 3D 갈림길에서 다음 전투와 이벤트, 보스 경로를 직접 선택합니다."
-        },
-        {
-          src: "images/01_forge.png",
-          alt: "Cubeast 큐비스트 공방 커스터마이징 시안",
-          title: "큐비스트 공방 v2 커스터마이징",
-          desc: "몸·틀, 색·표면 패턴, 표정과 자유 부착물을 조합해 세상에 하나뿐인 나만의 큐비스트를 제작합니다."
-        }
-      ];
-
-      var currentSlide = 0;
-      var heroPreviewImg = document.getElementById("heroPreviewImg");
-      var previewTitle = document.getElementById("previewTitle");
-      var previewDesc = document.getElementById("previewDesc");
-      var thumbBtns = document.querySelectorAll(".preview-thumb-btn");
-      var heroPreviewTrigger = document.getElementById("heroPreviewTrigger");
-
-      function selectSlide(idx) {
-        var data = slides[idx];
-        if (!data) return;
-        currentSlide = idx;
-
-        if (heroPreviewImg) {
-          heroPreviewImg.src = data.src;
-          heroPreviewImg.alt = data.alt;
-        }
-        if (previewTitle) previewTitle.textContent = data.title;
-        if (previewDesc) previewDesc.textContent = data.desc;
-
-        thumbBtns.forEach(function (btn) {
-          var isActive = Number(btn.getAttribute("data-slide")) === idx;
-          btn.classList.toggle("active", isActive);
-          btn.setAttribute("aria-selected", String(isActive));
-        });
-      }
-
-      thumbBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          selectSlide(Number(btn.getAttribute("data-slide")));
+      document.querySelectorAll('.gallery-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeGalleryFilter = btn.getAttribute('data-gallery-filter');
+          document.querySelectorAll('.gallery-filter-btn').forEach(function (other) {
+            var isActive = other === btn;
+            if (isActive) {
+              other.className = 'gallery-filter-btn rounded-full bg-gradient-to-r from-orange-500 to-rose-600 px-4 py-2 text-xs font-bold text-white shadow transition';
+            } else {
+              other.className = 'gallery-filter-btn rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-zinc-300 transition hover:bg-white/10 hover:text-white';
+            }
+          });
+          renderGallery();
         });
       });
 
-      // 라이트박스 모달
-      var lightbox = document.getElementById("lightbox");
-      var lightboxImg = document.getElementById("lightboxImg");
-      var lightboxTitle = document.getElementById("lightboxTitle");
-      var lightboxDesc = document.getElementById("lightboxDesc");
-      var lightboxPrev = document.getElementById("lightboxPrev");
-      var lightboxNext = document.getElementById("lightboxNext");
-      var lightboxClose = document.getElementById("lightboxClose");
-      var lightboxIndex = 0;
+      // =====================================================
+      // 6. 라이트박스 모달
+      // =====================================================
+      var lightbox = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lbImg');
+      var lbTitle = document.getElementById('lbTitle');
+      var lbDesc = document.getElementById('lbDesc');
+      var lbGameBadge = document.getElementById('lbGameBadge');
+      var lbCounter = document.getElementById('lbCounter');
 
-      function renderLightbox(idx) {
-        lightboxIndex = (idx + slides.length) % slides.length;
-        var data = slides[lightboxIndex];
-        if (lightboxImg) {
-          lightboxImg.src = data.src;
-          lightboxImg.alt = data.alt;
-        }
-        if (lightboxTitle) lightboxTitle.textContent = data.title + " (" + (lightboxIndex + 1) + " / " + slides.length + ")";
-        if (lightboxDesc) lightboxDesc.textContent = data.desc;
+      function renderLightbox() {
+        var item = lbList[lbIndex];
+        if (!item) return;
+        lbImg.src = item.src;
+        lbImg.alt = item.title[currentLang];
+        lbTitle.textContent = item.title[currentLang];
+        lbDesc.textContent = item.desc[currentLang];
+        lbGameBadge.textContent = item.gameLabel[currentLang];
+        lbGameBadge.className = 'rounded-full border px-2.5 py-0.5 text-[11px] font-bold ' + item.badgeClass;
+        lbCounter.textContent = (lbIndex + 1) + ' / ' + lbList.length;
       }
 
-      function openLightbox(idx) {
-        if (!lightbox) return;
-        renderLightbox(idx);
-        lightbox.classList.add("open");
-        lightbox.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
+      function openLightboxById(mediaId, list) {
+        lbList = (list && list.length) ? list : mediaItems;
+        var found = lbList.findIndex(function (item) { return item.id === mediaId; });
+        lbIndex = found >= 0 ? found : 0;
+        renderLightbox();
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
       }
 
       function closeLightbox() {
-        if (!lightbox) return;
-        lightbox.classList.remove("open");
-        lightbox.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
       }
 
-      if (heroPreviewTrigger) {
-        heroPreviewTrigger.addEventListener("click", function () {
-          openLightbox(currentSlide);
+      document.getElementById('lbPrev').addEventListener('click', function () {
+        lbIndex = (lbIndex - 1 + lbList.length) % lbList.length;
+        renderLightbox();
+      });
+
+      document.getElementById('lbNext').addEventListener('click', function () {
+        lbIndex = (lbIndex + 1) % lbList.length;
+        renderLightbox();
+      });
+
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') {
+          lbIndex = (lbIndex - 1 + lbList.length) % lbList.length;
+          renderLightbox();
+        } else if (e.key === 'ArrowRight') {
+          lbIndex = (lbIndex + 1) % lbList.length;
+          renderLightbox();
+        }
+      });
+
+      // =====================================================
+      // 7. 한/영 언어 전환 적용
+      // =====================================================
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        try { localStorage.setItem('sssd_lang', lang); } catch (e) {}
+
+        var dict = i18n[lang];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
         });
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          var isAct = btn.getAttribute('data-lang-btn') === lang;
+          if (isAct) {
+            btn.className = 'lang-btn rounded-full px-2.5 py-1 transition bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow';
+          } else {
+            btn.className = 'lang-btn rounded-full px-2.5 py-1 transition text-zinc-400 hover:text-white';
+          }
+        });
+
+        renderHeroSpotlight(activeHeroTab);
+        updateShowcase('db', showcaseState.db);
+        updateShowcase('lt', showcaseState.lt);
+        updateShowcase('cb', showcaseState.cb);
+        renderGallery();
+        if (lightbox.classList.contains('open')) renderLightbox();
       }
 
-      document.querySelectorAll("[data-open-lightbox]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          openLightbox(Number(btn.getAttribute("data-open-lightbox")));
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang-btn'));
         });
       });
 
-      if (lightboxPrev) {
-        lightboxPrev.addEventListener("click", function () {
-          renderLightbox(lightboxIndex - 1);
+      // =====================================================
+      // 8. 모바일 메뉴, 이메일 복사, 스크롤 리빌, Lucide 아이콘
+      // =====================================================
+      var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
         });
       }
 
-      if (lightboxNext) {
-        lightboxNext.addEventListener("click", function () {
-          renderLightbox(lightboxIndex + 1);
-        });
-      }
-
-      if (lightboxClose) {
-        lightboxClose.addEventListener("click", closeLightbox);
-      }
-
-      if (lightbox) {
-        lightbox.addEventListener("click", function (e) {
-          if (e.target === lightbox) closeLightbox();
-        });
-      }
-
-      document.addEventListener("keydown", function (e) {
-        if (!lightbox || !lightbox.classList.contains("open")) return;
-        if (e.key === "Escape") closeLightbox();
-        else if (e.key === "ArrowLeft") renderLightbox(lightboxIndex - 1);
-        else if (e.key === "ArrowRight") renderLightbox(lightboxIndex + 1);
-      });
-
-      // 이메일 원클릭 복사
-      var copyBtn = document.getElementById("copyEmailBtn");
-      var emailEl = document.getElementById("studioEmail");
-      var feedbackEl = document.getElementById("copyFeedback");
-      if (copyBtn && emailEl && feedbackEl) {
-        copyBtn.addEventListener("click", function () {
-          var email = emailEl.textContent.trim();
+      var copyBtn = document.getElementById('copyEmailBtn');
+      var copyToast = document.getElementById('copyToast');
+      if (copyBtn && copyToast) {
+        copyBtn.addEventListener('click', function () {
+          var email = 'sunsetstudiogm@gmail.com';
+          var msg = i18n[currentLang]['contact.copied'];
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(email).then(function () {
-              feedbackEl.textContent = "이메일 주소가 복사되었습니다: " + email;
+              copyToast.textContent = msg;
             }).catch(function () {
-              feedbackEl.textContent = "이메일 주소: " + email;
+              copyToast.textContent = email;
             });
           } else {
-            feedbackEl.textContent = "이메일 주소: " + email;
+            copyToast.textContent = email;
           }
         });
       }
+
+      // IntersectionObserver 스크롤 리빌
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      // 초기화
+      applyLanguage(currentLang);
+
+      function initIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+      window.addEventListener('DOMContentLoaded', initIcons);
+      window.addEventListener('load', initIcons);
+      initIcons();
     })();
   </script>
 </body>
