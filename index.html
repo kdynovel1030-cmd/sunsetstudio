@@ -176,6 +176,8 @@
       border-color: rgba(45, 212, 191, 0.9);
       box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.32);
     }
+    .phone-frame [hidden] { display: none; }
+    .clip-tab[aria-selected="true"] { border-color: currentColor; background: rgba(255,255,255,.08); }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-orange-500/30 selection:text-orange-100">
@@ -333,9 +335,9 @@
             <button id="heroStageBtn" type="button" class="group relative block w-full overflow-hidden rounded-2xl border border-white/10 bg-[#08070C] focus:outline-none focus:ring-2 focus:ring-orange-400" aria-label="Open full screenshot">
               <div class="relative flex h-[340px] w-full items-center justify-center overflow-hidden sm:h-[400px]">
                 <!-- 블러 배경 레이어 (세로 스크린샷도 꽉 차고 고급스럽게 연출) -->
-                <img id="heroStageBg" src="images/deadbeats_lobby_card.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl transition-all duration-500" />
+                <img id="heroStageBg" src="images/deadbeats_boss.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl transition-all duration-500" />
                 <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-obsidian/30"></div>
-                <img id="heroStageImg" src="images/deadbeats_lobby_card.jpg" alt="Dead Beats: Salt Cove 1964" class="relative z-10 h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]" />
+                <img id="heroStageImg" src="images/deadbeats_boss.jpg" alt="Dead Beats: Salt Cove 1964" class="relative z-10 h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]" />
               </div>
 
               <!-- 하단 오버레이 캡션 -->
@@ -384,7 +386,7 @@
           <!-- 카드 1: Dead Beats -->
           <a href="#deadbeats" class="reveal glass-card group relative flex flex-col overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1.5 hover:border-rose-400/40 hover:shadow-crimson-glow">
             <div class="relative h-56 overflow-hidden bg-[#150A0E]">
-              <img src="images/deadbeats_lobby_card.jpg" alt="Dead Beats: Salt Cove 1964" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
+              <img src="images/deadbeats_boss.jpg" alt="Dead Beats: Salt Cove 1964" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
               <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
               <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-rose-400/40 bg-rose-950/85 px-3 py-1 text-[11px] font-bold text-rose-200 backdrop-blur-md">
                 <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400"></span>
@@ -407,7 +409,7 @@
           <!-- 카드 2: 불빛 마을 -->
           <a href="#lighttown" class="reveal glass-card group relative flex flex-col overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1.5 hover:border-emerald-400/40 hover:shadow-emerald-glow">
             <div class="relative h-56 overflow-hidden bg-[#081210]">
-              <img src="images/lighttown_boss.jpg" alt="불빛 마을 LightTown" class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105" />
+              <img src="images/lighttown_street.jpg" alt="불빛 마을 LightTown" class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105" />
               <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
               <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-950/85 px-3 py-1 text-[11px] font-bold text-emerald-200 backdrop-blur-md">
                 <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
@@ -538,7 +540,9 @@
             <!-- 우측: 세로 모바일 프레임 쇼케이스 + 4 썸네일 -->
             <div class="flex flex-col items-center lg:col-span-5">
               <div class="phone-frame w-full max-w-[300px] sm:max-w-[320px]">
-                <button type="button" id="dbMainBtn" class="phone-frame-inner group relative block w-full focus:outline-none focus:ring-2 focus:ring-rose-400" aria-label="Zoom Dead Beats screenshot">
+                <video id="dbVideo" class="phone-frame-inner block w-full" controls playsinline muted preload="none"
+                  aria-describedby="dbCaption" poster="images/deadbeats_boss.jpg" src="videos/deadbeats.mp4"></video>
+                <button type="button" id="dbMainBtn" hidden class="phone-frame-inner group relative block w-full focus:outline-none focus:ring-2 focus:ring-rose-400" aria-label="Zoom Dead Beats screenshot">
                   <img id="dbMainImg" src="images/deadbeats_lobby_card.jpg" alt="Dead Beats Lobby Card" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
                   <span class="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/75 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">
                     <i data-lucide="zoom-in" class="h-3.5 w-3.5 text-rose-300"></i>
@@ -546,20 +550,23 @@
                   </span>
                 </button>
               </div>
-              <p id="dbCaption" class="mt-3 text-center text-xs font-semibold text-zinc-300" data-i18n="db.shot0Cap">1964 솔트 코브 로비 카드 · 라이프가드 보스전</p>
-
-              <div class="mt-3 grid w-full max-w-[340px] grid-cols-4 gap-2" role="tablist" aria-label="Dead Beats Screenshots">
-                <button type="button" role="tab" aria-selected="true" data-showcase="db" data-idx="0" class="thumb-btn overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-rose-400/60">
+              <p id="dbCaption" aria-live="polite" class="mt-3 max-w-[340px] text-center text-xs leading-relaxed text-zinc-300">라이프가드 보스전 · 15초 · 개발 중 플레이 영상 (무음)</p>
+              <div class="mt-3 grid w-full max-w-[340px] grid-cols-4 gap-2" role="tablist" aria-label="deadbeats media">
+                <button type="button" role="tab" aria-selected="true" data-showcase="db" data-idx="-1"
+                  class="clip-tab col-span-4 flex items-center justify-center gap-2 rounded-xl border border-white/15 py-2 text-sm font-bold text-rose-300">
+                  <i data-lucide="film" class="h-4 w-4"></i><span data-i18n="clip.tab">플레이 영상</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-showcase="db" data-idx="0" class="thumb-btn overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-rose-400/60">
                   <img src="images/deadbeats_lobby_card.jpg" alt="Lobby Card" class="aspect-[9/14] w-full object-cover" loading="lazy" />
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-showcase="db" data-idx="1" class="thumb-btn overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-rose-400/60">
                   <img src="images/deadbeats_boss.jpg" alt="Boss Battle" class="aspect-[9/14] w-full object-cover" loading="lazy" />
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-showcase="db" data-idx="2" class="thumb-btn overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-rose-400/60">
-                  <img src="images/deadbeats_rhythm.jpg" alt="Rhythm Action" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                  <img src="images/deadbeats_croc.jpg" alt="Alley boss" class="aspect-[9/14] w-full object-cover" loading="lazy" />
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-showcase="db" data-idx="3" class="thumb-btn overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-rose-400/60">
-                  <img src="images/deadbeats_day_town.jpg" alt="Daytime Town" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                  <img src="images/deadbeats_day_town.jpg" alt="Daytime town concept" class="aspect-[9/14] w-full object-cover" loading="lazy" />
                 </button>
               </div>
             </div>
@@ -581,7 +588,9 @@
             <!-- 좌측: 세로 모바일 프레임 쇼케이스 (교차 레이아웃) -->
             <div class="order-2 flex flex-col items-center lg:order-1 lg:col-span-5">
               <div class="phone-frame w-full max-w-[300px] sm:max-w-[320px]">
-                <button type="button" id="ltMainBtn" class="phone-frame-inner group relative block w-full focus:outline-none focus:ring-2 focus:ring-emerald-400" aria-label="Zoom LightTown screenshot">
+                <video id="ltVideo" class="phone-frame-inner block w-full" controls playsinline muted preload="none"
+                  aria-describedby="ltCaption" poster="images/lighttown_street.jpg" src="videos/lighttown.mp4"></video>
+                <button type="button" id="ltMainBtn" hidden class="phone-frame-inner group relative block w-full focus:outline-none focus:ring-2 focus:ring-emerald-400" aria-label="Zoom LightTown screenshot">
                   <img id="ltMainImg" src="images/lighttown_boss.jpg" alt="불빛 마을 보스전" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
                   <span class="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/75 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">
                     <i data-lucide="zoom-in" class="h-3.5 w-3.5 text-emerald-300"></i>
@@ -589,20 +598,23 @@
                   </span>
                 </button>
               </div>
-              <p id="ltCaption" class="mt-3 text-center text-xs font-semibold text-zinc-300" data-i18n="lt.shot0Cap">손전등 불빛 아래 보스 ‘용접 거인’과의 야간 결전</p>
-
-              <div class="mt-3 grid w-full max-w-[340px] grid-cols-4 gap-2" role="tablist" aria-label="LightTown Screenshots">
-                <button type="button" role="tab" aria-selected="true" data-showcase="lt" data-idx="0" class="thumb-btn-emerald overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-emerald-400/60">
+              <p id="ltCaption" aria-live="polite" class="mt-3 max-w-[340px] text-center text-xs leading-relaxed text-zinc-300">거리 전투 · 4초 · 개발 중 플레이 영상 (무음)</p>
+              <div class="mt-3 grid w-full max-w-[340px] grid-cols-4 gap-2" role="tablist" aria-label="lighttown media">
+                <button type="button" role="tab" aria-selected="true" data-showcase="lt" data-idx="-1"
+                  class="clip-tab col-span-4 flex items-center justify-center gap-2 rounded-xl border border-white/15 py-2 text-sm font-bold text-emerald-300">
+                  <i data-lucide="film" class="h-4 w-4"></i><span data-i18n="clip.tab">플레이 영상</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-showcase="lt" data-idx="0" class="thumb-btn-emerald overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-emerald-400/60">
                   <img src="images/lighttown_boss.jpg" alt="Boss Fight" class="aspect-[9/14] w-full object-cover" loading="lazy" />
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-showcase="lt" data-idx="1" class="thumb-btn-emerald overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-emerald-400/60">
-                  <img src="images/lighttown_horde.jpg" alt="Zombie Horde" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                  <img src="images/lighttown_street.jpg" alt="Street battle" class="aspect-[9/14] w-full object-cover" loading="lazy" />
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-showcase="lt" data-idx="2" class="thumb-btn-emerald overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-emerald-400/60">
-                  <img src="images/lighttown_generator.jpg" alt="Generator Activation" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                  <img src="images/lighttown_station.jpg" alt="Fire station" class="aspect-[9/14] w-full object-cover" loading="lazy" />
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-showcase="lt" data-idx="3" class="thumb-btn-emerald overflow-hidden rounded-xl border border-white/10 bg-black/40 transition hover:border-emerald-400/60">
-                  <img src="images/lighttown_taser.jpg" alt="Night Street Exploration" class="aspect-[9/14] w-full object-cover" loading="lazy" />
+                  <img src="images/lighttown_flare.jpg" alt="Flare" class="aspect-[9/14] w-full object-cover" loading="lazy" />
                 </button>
               </div>
             </div>
@@ -1037,7 +1049,8 @@
           'db.meta1': '장르: 좀비 리듬 액션',
           'db.meta2': '지원: 한국어 · 영어',
           'db.meta3': '가격: 모바일 무료 (곧 출시)',
-          'db.shot0Cap': '1964 솔트 코브 로비 카드 · 라이프가드 보스전',
+          'clip.tab': '플레이 영상',
+          'db.clip': '라이프가드 보스전 · 15초 · 개발 중 플레이 영상 (무음)',
           'lt.genreShort': '탑뷰 좀비 서바이벌 아케이드',
           'lt.title': '불빛 마을 (LightTown)',
           'lt.headingMain': '불빛 마을',
@@ -1057,7 +1070,7 @@
           'lt.meta1': '장르: 탑뷰 좀비 서바이벌 아케이드',
           'lt.meta2': '지원: 한국어 · 영어',
           'lt.meta3': '가격: 모바일 무료 (곧 출시)',
-          'lt.shot0Cap': '손전등 불빛 아래 보스 ‘용접 거인’과의 야간 결전',
+          'lt.clip': '거리 전투 · 4초 · 개발 중 플레이 영상 (무음)',
           'cb.genreShort': '6면 코어 로그라이크 덱빌딩',
           'cb.cardDesc': '단 한 마리의 나만의 큐비스트를 공방에서 빚고, 6면 코어 큐브와 카드를 조합해 매 판 새로운 시너지를 설계하는 전략 덱빌딩.',
           'cb.statusBadge': 'PC / Steam 개발 중 · In Development',
@@ -1142,10 +1155,11 @@
           'db.meta1': 'Genre: Zombie Rhythm Action',
           'db.meta2': 'Languages: Korean · English',
           'db.meta3': 'Price: Mobile Free (Coming Soon)',
-          'db.shot0Cap': '1964 Salt Cove Lobby Card · Lifeguard Boss Battle',
+          'clip.tab': 'Gameplay',
+          'db.clip': 'The Lifeguard · 15s · In development (silent)',
           'lt.genreShort': 'Top-Down Zombie Survival Arcade',
           'lt.title': 'LightTown (불빛 마을)',
-          'lt.headingMain': 'LightTown',
+          'lt.headingMain': '불빛 마을',
           'lt.cardDesc': 'Reclaim a darkened city after a moon-impact blackout. Cut through infected hordes with flashlight beams and restore every streetlight.',
           'lt.statusBadge': 'Coming Soon · Mobile Free',
           'lt.platformBadge': 'Android · Mobile',
@@ -1162,7 +1176,7 @@
           'lt.meta1': 'Genre: Top-Down Zombie Survival Arcade',
           'lt.meta2': 'Languages: Korean · English',
           'lt.meta3': 'Price: Mobile Free (Coming Soon)',
-          'lt.shot0Cap': 'Night boss clash against the Welder Giant under flashlight beams',
+          'lt.clip': 'Street battle · 4s · In development (silent)',
           'cb.genreShort': '6-Face Core Roguelike Deckbuilder',
           'cb.cardDesc': 'Craft a single companion Cubeast in the workshop and master a 6-face core cube deck across seamless 3D runs.',
           'cb.statusBadge': 'In Development · PC / Steam',
@@ -1231,23 +1245,23 @@
           src: 'images/deadbeats_boss.jpg',
           gameLabel: { ko: 'Dead Beats', en: 'Dead Beats' },
           badgeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/30',
-          title: { ko: '방파제 보스 ‘라이프가드’ PERFECT 타격', en: 'The Lifeguard Boss — PERFECT Hit' },
+          title: { ko: '방파제의 라이프가드', en: 'The Lifeguard' },
           desc: {
-            ko: '곡의 절정에서 등대 앞 거대 보스와 박자 공방을 벌이며 PERFECT 콤보를 이어갑니다.',
-            en: 'Clash on the beat against the towering Lifeguard beneath the lighthouse.'
+            ko: '두 주먹에 뜨는 신호를 읽고 박자에 맞춰 공격을 받아칩니다.',
+            en: 'Watch the cues on both fists and parry on the beat.'
           }
         },
         {
           id: 2,
           game: 'deadbeats',
           aspect: 'portrait',
-          src: 'images/deadbeats_rhythm.jpg',
+          src: 'images/deadbeats_croc.jpg',
           gameLabel: { ko: 'Dead Beats', en: 'Dead Beats' },
           badgeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/30',
-          title: { ko: '원터치 리듬 액션 & 심장 박자 바', en: 'One-Thumb Rhythm & Heartbeat Bar' },
+          title: { ko: '뒷골목의 악어', en: 'Alley ambush' },
           desc: {
-            ko: '하늘색으로 빛나는 좀비와 하단 심장 박자 바에 맞춰 직관적으로 배트를 휘두릅니다.',
-            en: 'Read sky-blue cues and swing in sync with the bottom heartbeat rhythm bar.'
+            ko: '악어 팔이 날아오는 순간, 화살표를 따라 손가락을 미세요.',
+            en: 'Swipe with the arrows as the crocodile arm swings your way.'
           }
         },
         {
@@ -1257,10 +1271,10 @@
           src: 'images/deadbeats_day_town.jpg',
           gameLabel: { ko: 'Dead Beats', en: 'Dead Beats' },
           badgeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/30',
-          title: { ko: '낮 베이스캠프 — 해변 마을 재건', en: 'Daytime Base Camp — Town Rebuilding' },
+          title: { ko: '솔트 코브의 낮 · 개발 시안', en: 'Salt Cove by day · Concept art' },
           desc: {
-            ko: '밤에 구출한 주민과 모은 자원으로 감시탑·무기고·소품실·의무실·농장을 복구합니다.',
-            en: 'Spend salvaged scrap to rebuild Salt Cove facilities with rescued townsfolk.'
+            ko: '밤 촬영을 마치고 돌아온 마을입니다. 라디오 부스와 영사실 사이로 해안 도로가 이어집니다.',
+            en: 'Back from the night shoot, follow the coast road from the radio booth to the projection room.'
           }
         },
         // LightTown (4..7)
@@ -1281,39 +1295,39 @@
           id: 5,
           game: 'lighttown',
           aspect: 'portrait',
-          src: 'images/lighttown_horde.jpg',
+          src: 'images/lighttown_street.jpg',
           gameLabel: { ko: '불빛 마을', en: 'LightTown' },
           badgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/30',
-          title: { ko: '어둠 속 감염자 웨이브 돌파', en: 'Breaking Through Night Zombie Hordes' },
+          title: { ko: '가로등 아래의 전투', en: 'Under the streetlights' },
           desc: {
-            ko: '사방에서 몰려드는 감염자 무리를 손전등 원뿔 빛과 화력으로 뚫고 지나가는 서바이벌 액션.',
-            en: 'Weaken swarms inside your flashlight cone and carve a path through dense hordes.'
+            ko: '불이 켜진 거리로 감염자들이 몰려듭니다.',
+            en: 'The infected close in on a newly lit stretch of road.'
           }
         },
         {
           id: 6,
           game: 'lighttown',
           aspect: 'portrait',
-          src: 'images/lighttown_generator.jpg',
+          src: 'images/lighttown_station.jpg',
           gameLabel: { ko: '불빛 마을', en: 'LightTown' },
           badgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/30',
-          title: { ko: '인프라 발전기 가동 & 구역 해방', en: 'Generator Activation & Sector Liberation' },
+          title: { ko: '소방서에 켜진 불빛', en: 'Lights at the fire station' },
           desc: {
-            ko: '정수장 등 꺼진 도시 인프라의 발전기를 지켜 가동하고 안전한 불빛 구역을 넓혀갑니다.',
-            en: 'Defend power generators at key city facilities to restore streetlights and safe zones.'
+            ko: '소방서가 밝아지면 어두웠던 길모퉁이까지 시야가 트입니다.',
+            en: 'Light spills from the fire station onto a once-dark corner.'
           }
         },
         {
           id: 7,
           game: 'lighttown',
           aspect: 'portrait',
-          src: 'images/lighttown_taser.jpg',
+          src: 'images/lighttown_flare.jpg',
           gameLabel: { ko: '불빛 마을', en: 'LightTown' },
           badgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/30',
-          title: { ko: '어둠의 거리 탐색 & 테이저건 장비', en: 'Blackout Streets & Taser Loadout' },
+          title: { ko: '조명탄이 비춘 거리', en: 'A flare in the dark' },
           desc: {
-            ko: '달 충돌 뒤 재난 문자가 울리는 밤거리에서 다양한 보조 무기를 확보해 전술을 확장합니다.',
-            en: 'Navigate blackout city blocks under emergency alerts and equip tactical sidearms.'
+            ko: '손전등이 닿지 않는 곳에 조명탄을 던져 주변을 살핍니다.',
+            en: 'A flare reveals the street beyond the reach of your flashlight.'
           }
         },
         // Cubeast (8..10)
@@ -1361,7 +1375,7 @@
       // 히어로 스포트라이트 3개 타이틀 데이터
       var heroTabsData = [
         {
-          mediaId: 0,
+          mediaId: 1,
           anchor: '#deadbeats',
           statusBadge: { ko: '곧 모바일 무료 출시', en: 'Coming Soon · Mobile Free' },
           sub: { ko: 'COMING SOON · MOBILE FREE', en: 'COMING SOON · MOBILE FREE' },
@@ -1373,7 +1387,7 @@
           platform: { ko: 'Android / iOS · 모바일 무료 출시 예정', en: 'Android / iOS · Free on Mobile Soon' }
         },
         {
-          mediaId: 4,
+          mediaId: 5,
           anchor: '#lighttown',
           statusBadge: { ko: '곧 모바일 무료 출시', en: 'Coming Soon · Mobile Free' },
           sub: { ko: 'COMING SOON · MOBILE FREE', en: 'COMING SOON · MOBILE FREE' },
@@ -1407,7 +1421,7 @@
 
       var activeHeroTab = 0;
       var activeGalleryFilter = 'all';
-      var showcaseState = { db: 0, lt: 0, cb: 0 };
+      var showcaseState = { db: -1, lt: -1, cb: 0 };
       var showcaseMediaMap = {
         db: [0, 1, 2, 3],
         lt: [4, 5, 6, 7],
@@ -1462,16 +1476,20 @@
       // =====================================================
       function updateShowcase(key, localIdx) {
         showcaseState[key] = localIdx;
-        var mediaId = showcaseMediaMap[key][localIdx];
-        var item = mediaItems[mediaId];
-
-        var imgEl = document.getElementById(key + 'MainImg');
+        var video = document.getElementById(key + 'Video');
         var capEl = document.getElementById(key + 'Caption');
-        if (imgEl) {
+        if (video) {
+          video.hidden = localIdx !== -1;
+          document.getElementById(key + 'MainBtn').hidden = !video.hidden;
+          if (video.hidden) video.pause();
+        }
+        if (localIdx === -1) {
+          capEl.textContent = i18n[currentLang][key + '.clip'];
+        } else {
+          var item = mediaItems[showcaseMediaMap[key][localIdx]];
+          var imgEl = document.getElementById(key + 'MainImg');
           imgEl.src = item.src;
           imgEl.alt = item.title[currentLang];
-        }
-        if (capEl) {
           capEl.textContent = item.title[currentLang] + ' — ' + item.desc[currentLang];
         }
 
